@@ -1,0 +1,17 @@
+{
+  "name": "Mi primer año y bautizo de Amenadiel",
+  "short_name": "Amenadiel",
+  "description": "Invitación al primer año y bautizo de Amenadiel",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7fbff",
+  "theme_color": "#2f6fbd",
+  "icons": [
+    {
+      "src": "assets/icons/amenadiel-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

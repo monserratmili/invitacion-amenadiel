@@ -1,322 +1,7636 @@
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+:root {
+  --azul: #356fbd;
+  --azul-oscuro: #244f8f;
+  --azul-suave: #eaf5ff;
+  --dorado: #e8b95c;
+  --blanco: #ffffff;
+  --texto: #315b96;
 }
 
-body{
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-height:100vh;
+html {
+  scroll-behavior: smooth;
+}
 
-overflow:hidden;
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+}
 
-display:flex;
+/* PANTALLA DE BIENVENIDA */
 
-justify-content:center;
+.welcome-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
 
-align-items:center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-font-family:'Poppins',sans-serif;
+  overflow: hidden;
 
-background:#f7fbff;
+  background:
+    radial-gradient(
+        circle,
+        rgba(232, 185, 92, 0.95) 1.2px,
+        transparent 1.5px
+    ),
+    linear-gradient(
+        180deg,
+        #dbeeff 0%,
+        #edf6ff 25%,
+        #f7fbff 55%,
+        #ffffff 100%
+    );
+
+  background-size:
+    62px 62px,
+    100% 100%;
+}
+
+/* CONTENIDO CENTRAL */
+
+.welcome-content {
+  position: relative;
+  z-index: 10;
+
+  width: min(90%, 650px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 40px 20px;
+
+  text-align: center;
+}
+
+/* CRUZ */
+
+.cross {
+  margin-bottom: 30px;
+
+  color: var(--azul);
+
+  font-family: Georgia, serif;
+  font-size: 48px;
+
+  animation:
+    floating 3s ease-in-out infinite;
+}
+
+/* MENSAJE */
+
+.welcome-message {
+  margin-bottom: 45px;
+
+  color: var(--texto);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      26px,
+      3vw,
+      42px
+    );
+
+  line-height: 1.45;
+}
+
+.welcome-message span {
+  display: block;
+}
+
+/* BOTÓN DEL SOBRE */
+
+.invitation-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+/* SOBRE */
+
+.envelope {
+  position: relative;
+
+  display: block;
+
+  width: 200px;
+  height: 130px;
+
+  margin-bottom: 38px;
+
+  filter:
+    drop-shadow(
+      0 18px 18px
+      rgba(45, 79, 125, 0.22)
+    );
+
+  animation:
+    envelopeFloating
+    3.5s
+    ease-in-out
+    infinite;
+}
+
+/* PARTE TRASERA */
+
+.envelope-back {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius:
+    5px 5px 14px 14px;
+
+  background: white;
+}
+
+/* CARTA */
+
+.letter {
+  position: absolute;
+
+  z-index: 2;
+
+  left: 20px;
+  bottom: auto;
+
+  width: 160px;
+  height: 105px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  border-radius:
+    8px 8px 3px 3px;
+
+  background:
+    linear-gradient(
+      #ffffff,
+      #f6faff
+    );
+
+  transition:
+    transform 1s ease;
+    opacity: 0;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 1s ease;
+}
+
+/* CRUZ DE LA CARTA */
+
+.letter-cross {
+  margin-bottom: 7px;
+
+  color: var(--azul);
+
+  font-size: 25px;
+}
+
+/* NOMBRE DE LA CARTA */
+
+.letter-name {
+  color: var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 20px;
+}
+
+/* PARTE FRONTAL DEL SOBRE */
+
+.envelope-front {
+  position: absolute;
+
+  z-index: 4;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  border-radius:
+    0 0 14px 14px;
+}
+
+.envelope-front::before {
+  content: "";
+
+  position: absolute;
+
+  left: -42px;
+  bottom: -90px;
+
+  width: 190px;
+  height: 190px;
+
+  background: white;
+
+  transform:
+    rotate(45deg);
+
+  border:
+    1px solid
+    rgba(53, 111, 189, 0.08);
+}
+
+.envelope-front::after {
+  content: "";
+
+  position: absolute;
+
+  right: -42px;
+  bottom: -90px;
+
+  width: 190px;
+  height: 190px;
+
+  background: #f9fcff;
+
+  transform:
+    rotate(45deg);
+
+  border:
+    1px solid
+    rgba(53, 111, 189, 0.08);
+}
+
+/* SOLAPA */
+
+.envelope-flap {
+  position: absolute;
+
+  z-index: 5;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  border-left:
+    100px solid transparent;
+
+  border-right:
+    100px solid transparent;
+
+  border-top:
+    75px solid var(--azul);
+
+  transform-origin: top;
+
+  transition:
+    transform 0.9s ease;
+}
+
+/* SELLO */
+
+.wax-seal {
+  position: absolute;
+
+  z-index: 8;
+
+  left: 50%;
+  top: 50%;
+
+  width: 47px;
+  height: 47px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transform:
+    translate(-50%, -5%);
+
+  border-radius: 50%;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      145deg,
+      #6da2ff,
+      #245bd4
+    );
+
+  box-shadow:
+    0 6px 15px
+    rgba(36, 91, 212, 0.38);
+}
+
+.wax-seal span {
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 21px;
+}
+
+/* TEXTO ABRIR */
+
+.open-text {
+  min-width: 230px;
+
+  padding:
+    16px 30px;
+
+  border-radius:
+    999px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3979c9,
+      #2e65ad
+    );
+
+  font-size: 16px;
+  font-weight: bold;
+
+  box-shadow:
+    0 13px 27px
+    rgba(47, 103, 174, 0.27);
+
+  transition:
+    transform 0.25s ease;
+}
+
+.invitation-button:hover
+.open-text {
+  transform:
+    translateY(-3px);
+}
+
+/* ESTRELLAS */
+
+.star {
+  position: absolute;
+
+  z-index: 3;
+
+  color: var(--dorado);
+
+  animation:
+    starGlow
+    2.5s
+    ease-in-out
+    infinite;
+}
+
+.star-1 {
+  top: 12%;
+  left: 14%;
+}
+
+.star-2 {
+  top: 23%;
+  right: 16%;
+}
+
+.star-3 {
+  bottom: 20%;
+  left: 18%;
+}
+
+.star-4 {
+  right: 25%;
+  bottom: 12%;
+}
+
+.star-5 {
+  top: 15%;
+  left: 48%;
+}
+
+.star-6 {
+  right: 8%;
+  top: 48%;
+}
+
+/* NUBES */
+
+.cloud {
+  position: absolute;
+
+  width: 190px;
+  height: 58px;
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.96
+    );
+
+  box-shadow:
+    0 12px 28px
+    rgba(
+      60,
+      91,
+      130,
+      0.10
+    );
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  background: inherit;
+}
+
+.cloud::before {
+  width: 88px;
+  height: 88px;
+
+  left: 30px;
+  bottom: 13px;
+}
+
+.cloud::after {
+  width: 68px;
+  height: 68px;
+
+  right: 28px;
+  bottom: 13px;
+}
+
+.cloud-left {
+  left: -75px;
+  top: 18%;
+}
+
+.cloud-right {
+  right: 8%;
+  bottom: 10%;
+}
+
+/* CONTENIDO DE LA INVITACIÓN */
+
+.invitation-content {
+  display: none;
+
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      #ffffff,
+      #eaf5ff
+    );
+}
+
+.invitation-content.active {
+  display: block;
+}
+
+/* PORTADA INTERIOR */
+
+.cover {
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 50px 20px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        232,
+        185,
+        92,
+        0.38
+      ) 1px,
+      transparent 1.5px
+    );
+
+  background-size:
+    60px 60px,
+    100% 100%;
+}
+
+.cover-cross {
+  margin-bottom: 28px;
+
+  color: var(--azul);
+
+  font-size: 45px;
+}
+
+.cover-small-title {
+  color: var(--texto);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(
+      30px,
+      5vw,
+      55px
+    );
+}
+
+.cover-and {
+  margin:
+    10px 0;
+
+  color: var(--dorado);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 30px;
+}
+
+.cover h1 {
+  margin:
+    25px 0 20px;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(
+      58px,
+      9vw,
+      105px
+    );
+
+  font-weight: 400;
+}
+
+.cover-date {
+  color: var(--texto);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      31px
+    );
+
+  letter-spacing: 2px;
+}
+
+/* ANIMACIÓN AL ABRIR */
+
+.welcome-screen.opening
+.envelope-flap {
+  transform:
+    rotateX(180deg);
+}
+
+.welcome-screen.opening
+.letter {
+  transform:
+    translateY(-70px);
+}
+
+/* ANIMACIONES */
+
+@keyframes floating {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-8px);
+  }
+}
+
+@keyframes envelopeFloating {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-10px);
+  }
+}
+
+@keyframes starGlow {
+
+  0%,
+  100% {
+    opacity: 0.4;
+
+    transform:
+      scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      scale(1.2);
+  }
+}
+
+/* CELULAR */
+
+@media (
+  max-width: 600px
+) {
+
+  .welcome-screen {
+    background-size:
+      43px 43px,
+      100% 100%;
+  }
+
+  .welcome-content {
+    padding:
+      30px 15px;
+  }
+
+  .cross {
+    font-size: 42px;
+
+    margin-bottom: 23px;
+  }
+
+  .welcome-message {
+    margin-bottom: 38px;
+
+    font-size: 26px;
+  }
+
+  .envelope {
+    width: 170px;
+    height: 111px;
+  }
+
+  .letter {
+    left: 17px;
+
+    width: 136px;
+    height: 90px;
+  }
+
+  .envelope-flap {
+    border-left-width:
+      85px;
+
+    border-right-width:
+      85px;
+
+    border-top-width:
+      64px;
+  }
+
+  .wax-seal {
+    width: 41px;
+    height: 41px;
+  }
+
+  .open-text {
+    min-width: 210px;
+
+    padding:
+      15px 25px;
+  }
+
+  .cloud-right {
+  right: -50px;
+}
+
+/* ESTA CIERRA EL @media */
+}
+
+
+/* CARTA DEL SOBRE */
+
+.letter {
+  position: absolute !important;
+  left: 20px !important;
+  top: 20px !important;
+
+  width: 160px !important;
+  height: 105px !important;
+
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: white !important;
+
+  opacity: 0 !important;
+  visibility: hidden !important;
+
+  transform: translateY(20px) !important;
+
+  z-index: 3 !important;
+
+  transition:
+    transform 1s ease,
+    opacity 0.4s ease !important;
+}
+
+
+/* CUANDO SE ABRE */
+
+#openInvitation.open .letter {
+  opacity: 0 !important;
+  visibility: hidden !important;
+
+  transform: translateY(-135px) !important;
+
+  z-index: 6 !important;
+}
+/* =========================================
+   MENSAJE DE INVITACIÓN
+========================================= */
+
+.invitation-message-section {
+  position: relative;
+
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding:
+    80px
+    25px;
+
+  text-align: center;
+
+  color: var(--texto);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(232, 185, 92, 0.75) 1.2px,
+      transparent 1.5px
+    ),
+    linear-gradient(
+      180deg,
+      #eef7ff,
+      #ffffff
+    );
+
+  background-size:
+    62px 62px,
+    100% 100%;
+}
+
+
+/* ESTRELLA DORADA */
+
+.message-decoration {
+  margin-bottom: 25px;
+
+  color: var(--dorado);
+
+  font-size: 30px;
+
+  animation:
+    messageStar 2.5s
+    ease-in-out
+    infinite;
+}
+
+
+/* TEXTO PEQUEÑO */
+
+.message-intro {
+  margin-bottom: 18px;
+
+  color: var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      21px,
+      3vw,
+      30px
+    );
+
+  font-style: italic;
+}
+
+
+/* TÍTULO */
+
+.invitation-message-section h2 {
+  max-width: 750px;
+
+  margin-bottom: 25px;
+
+  color: var(--azul-principal);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      34px,
+      5vw,
+      58px
+    );
+
+  font-weight: normal;
+
+  line-height: 1.15;
+}
+
+
+/* MENSAJE */
+
+.message-text {
+  max-width: 620px;
+
+  color: var(--texto);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      2.5vw,
+      27px
+    );
+
+  line-height: 1.7;
+}
+
+
+/* CRUZ */
+
+.message-cross {
+  margin:
+    38px
+    0
+    12px;
+
+  color: var(--azul-principal);
+
+  font-size: 30px;
+}
+
+
+/* FIRMA */
+
+.message-signature {
+  color: var(--azul-profundo);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      40px,
+      6vw,
+      68px
+    );
+
+  font-style: italic;
+}
+
+
+/* ANIMACIÓN DE LA ESTRELLA */
+
+@keyframes messageStar {
+
+  0%,
+  100% {
+    opacity: 0.45;
+
+    transform:
+      scale(0.85)
+      rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      scale(1.15)
+      rotate(15deg);
+  }
+
+}
+/* =========================================
+   CEREMONIA RELIGIOSA
+========================================= */
+
+.ceremony-section {
+  position: relative;
+
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 55px 25px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(232, 185, 92, 0.38) 1.2px,
+      transparent 1.5px
+    ),
+    linear-gradient(
+      180deg,
+     #ffffff 0%,
+     #f7fbff 45%,
+     #edf6ff 100%
+
+    );
+
+  background-size:
+    60px 60px,
+    100% 100%;
+
+  text-align: center;
+}
+
+
+/* TARJETA */
+
+.ceremony-card {
+  position: relative;
+
+  width: min(
+    100%,
+    760px
+  );
+
+  margin: 0 auto;
+
+  padding:
+    65px
+    45px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.55
+    );
+
+  border-radius: 42px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.94
+    );
+
+  box-shadow:
+   0 12px 35px rgba(60, 95, 155, 0.08),
+   0 4px 12px rgba(60, 95, 155, 0.05);
+}
+
+
+/* CRUZ */
+
+.ceremony-icon {
+  margin-bottom: 22px;
+
+  color:
+    var(
+      --azul-principal
+    );
+
+  font-size: 42px;
+}
+
+
+/* FRASE */
+
+.ceremony-small-title {
+  margin-bottom: 12px;
+
+  color:
+    var(
+      --dorado
+    );
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      19px,
+      2.5vw,
+      25px
+    );
+
+  font-style: italic;
+}
+
+
+/* TÍTULO */
+
+.ceremony-card h2 {
+  color:
+    var(
+      --azul-profundo
+    );
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      36px,
+      5vw,
+      55px
+    );
+
+  font-weight: normal;
+}
+
+
+/* DIVISOR */
+
+.ceremony-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin:
+    28px
+    auto;
+
+  color:
+    var(
+      --dorado
+    );
+}
+
+.ceremony-divider span {
+  width: 75px;
+
+  height: 1px;
+
+  background:
+    var(
+      --dorado
+    );
+}
+
+
+/* FECHA */
+
+.ceremony-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  color:
+    var(
+      --azul-profundo
+    );
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 22px;
+}
+
+.ceremony-day {
+  color:
+    var(
+      --dorado
+    );
+
+  font-style: italic;
+}
+
+.ceremony-date strong {
+  margin:
+    4px
+    0;
+
+  color:
+    var(
+      --azul-principal
+    );
+
+  font-size:
+    clamp(
+      75px,
+      12vw,
+      115px
+    );
+
+  font-weight: normal;
+
+  line-height: 1;
+}
+
+
+/* INFORMACIÓN */
+
+.ceremony-information {
+  margin-top: 30px;
+}
+
+.ceremony-time {
+  margin-bottom: 20px;
+
+  color:
+    var(
+      --dorado
+    );
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 29px;
+}
+
+.ceremony-information h3 {
+  margin-bottom: 10px;
+
+  color:
+    var(
+      --azul-profundo
+    );
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      25px,
+      4vw,
+      34px
+    );
+
+  font-weight: normal;
+}
+
+.ceremony-information p {
+  color:
+    var(
+      --texto
+    );
+
+  font-size: 18px;
+
+  line-height: 1.6;
+}
+
+
+/* BOTÓN DE UBICACIÓN */
+
+.location-button {
+  display: inline-flex;
+
+  margin-top: 35px;
+
+  padding:
+    15px
+    35px;
+
+  border-radius:
+    999px;
+
+  color:
+    white;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(
+        --azul-principal
+      ),
+      var(
+        --azul-profundo
+      )
+    );
+
+  box-shadow:
+    0 12px 30px
+    rgba(
+      36,
+      91,
+      212,
+      0.25
+    );
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.location-button:hover {
+  transform:
+    translateY(-3px);
+
+  box-shadow:
+    0 17px 35px
+    rgba(
+      36,
+      91,
+      212,
+      0.32
+    );
+}
+/* CORRECCIÓN DEL BOTÓN DE UBICACIÓN */
+
+.ceremony-section .location-button {
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 35px;
+
+  padding: 15px 35px;
+
+  border-radius: 999px;
+
+  color: #ffffff !important;
+
+  background: linear-gradient(
+    135deg,
+    #356fbd,
+    #214f91
+  ) !important;
+
+  box-shadow:
+    0 12px 30px
+    rgba(36, 91, 212, 0.25);
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+  text-decoration: none !important;
+}
+/* ==================================
+   RECEPCIÓN
+================================== */
+
+.reception-section {
+  display: flex;
+  justify-content: center;
+
+  padding:
+    55px 25px;
+
+  background:
+    radial-gradient(
+        circle,
+        rgba(232,185,92,.70) 1.2px,
+        transparent 1.5px
+    ),
+    linear-gradient(
+        180deg,
+       #ffffff 0%,
+       #f7fbff 45%,
+       #edf6ff 100%
+    );
+
+background-size:
+    60px 60px,
+    100% 100%;
+}
+
+.reception-card {
+  width: min(
+    760px,
+    100%
+  );
+
+  margin: 0 auto;
+
+  padding:
+    70px 45px;
+
+  text-align: center;
+
+  border:
+    1px solid
+    rgba(
+      242,
+      177,
+      74,
+      0.75
+    );
+
+  border-radius:
+    42px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.94
+    );
+
+  box-shadow:
+     0 12px 35px rgba(60, 95, 155, 0.08),
+     0 4px 12px rgba(60, 95, 155, 0.05);
+}
+
+.reception-icon {
+  margin-bottom:
+    25px;
+
+  color:
+    #2d5c9e;
+
+  font-size:
+    35px;
+}
+
+.reception-intro {
+  margin-bottom:
+    12px;
+
+  color:
+    #edae45;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    25px;
+
+  font-style:
+    italic;
+}
+
+.reception-card h2 {
+  margin:
+    0;
+
+  color:
+    #2d5c9e;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(
+      40px,
+      6vw,
+      58px
+    );
+
+  font-weight:
+    normal;
+}
+
+.reception-divider {
+  display:
+    flex;
+
+  justify-content:
+    center;
+
+  align-items:
+    center;
+
+  gap:
+    18px;
+
+  margin:
+    35px 0;
+
+  color:
+    #edae45;
+}
+
+.reception-divider span {
+  width:
+    75px;
+
+  height:
+    1px;
+
+  background:
+    #edae45;
+}
+
+.reception-message {
+  margin-bottom:
+    45px;
+
+  color:
+    #edae45;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    22px;
+
+  font-style:
+    italic;
+
+  line-height:
+    1.6;
+}
+
+.reception-card h3 {
+  margin-bottom:
+    15px;
+
+  color:
+    #2d5c9e;
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    35px;
+
+  font-weight:
+    normal;
+}
+
+.reception-place {
+  color:
+    #2d5c9e;
+
+  font-size:
+    22px;
+}
+
+.reception-address {
+  margin:
+    15px 0 35px;
+
+  color:
+    #2d5c9e;
+
+  font-size:
+    18px;
+}
+
+.reception-button {
+  display:
+    inline-flex;
+
+  justify-content:
+    center;
+
+  align-items:
+    center;
+
+  padding:
+    15px 35px;
+
+  border-radius:
+    999px;
+
+  color:
+    white !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3979ca,
+      #22589f
+    );
+
+  box-shadow:
+    0 12px 28px
+    rgba(
+      36,
+      91,
+      212,
+      0.22
+    );
+
+  font-size:
+    17px;
+
+  font-weight:
+    bold;
+
+  text-decoration:
+    none;
+}
+/* ==================================
+   CORRECCIÓN DE PANTALLAS Y FONDOS
+================================== */
+
+/* Mientras el sobre está cerrado,
+   solo se muestra la pantalla inicial */
+
+body:not(.invitation-open) .reception-section {
+  display: none !important;
+}
+
+
+/* Fondo general de toda la invitación */
+
+html,
+body {
+  background:
+    linear-gradient(
+      180deg,
+      #f7fbff 0%,
+      #eaf5ff 100%
+    ) !important;
+}
+
+
+/* Segunda pantalla */
+
+.invitation-content {
+  background:
+    linear-gradient(
+      180deg,
+      #f8fbff 0%,
+      #eaf5ff 100%
+    ) !important;
+
+  min-height:
+    100vh;
+}
+
+
+/* Sección principal:
+   Mi primer año y Bautizo */
+
+.hero-section {
+  background:
+    transparent !important;
+}
+
+
+/* Sección de la ceremonia */
+
+.ceremony-section {
+  background:
+    transparent !important;
+}
+
+
+/* Sección de la recepción */
+
+.reception-section {
+  background:
+    transparent !important;
+}
+/* ==================================
+   FONDO UNIFORME EN TODA LA INVITACIÓN
+================================== */
+
+.invitation-content,
+.invitation-content section,
+.hero-section,
+.intro-section,
+.message-section,
+.ceremony-section,
+.reception-section {
+  background:
+    linear-gradient(
+      180deg,
+      #f7fbff 0%,
+      #eaf5ff 100%
+    ) !important;
+}
+/* Ajustar dirección del salón */
+
+.reception-address {
+  width: 100%;
+  margin: 12px auto 15px !important;
+  text-align: center !important;
+}
+/* ==================================
+   GALERÍA DE RECUERDOS
+================================== */
+
+.gallery-section {
+  width: 100%;
+  min-height: 100vh;
+
+  padding:
+    55px 25px;
+
+  background:
+    radial-gradient(
+        circle,
+        rgba(232,185,92,.38) 1.2px,
+        transparent 1.5px
+    ),
+    linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f7fbff 45%,
+        #edf6ff 100%
+
+    );
+
+background-size:
+    60px 60px,
+    100% 100%;
+
+  text-align: center;
+}
+
+
+.gallery-heading {
+  width: 100%;
+  max-width: 650px;
+
+  margin:
+    0 auto 55px;
+}
+
+
+.gallery-star {
+  display: block;
+
+  margin-bottom: 25px;
+
+  color:
+    var(--azul);
+
+  font-size: 30px;
+}
+
+
+.gallery-subtitle {
+  margin-bottom: 12px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 23px;
+
+  font-style:
+    italic;
+}
+
+
+.gallery-heading h2 {
+  margin:
+    0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(
+      38px,
+      6vw,
+      58px
+    );
+
+  font-weight:
+    normal;
+}
+
+
+.gallery-divider {
+  display: flex;
+
+  justify-content:
+    center;
+
+  align-items:
+    center;
+
+  gap:
+    15px;
+
+  margin:
+    30px auto;
+    
+  color:
+    var(--dorado);
+}
+
+
+.gallery-divider span {
+  display:
+    block;
+
+  width:
+    75px;
+
+  height:
+    1px;
+
+  background:
+    var(--dorado);
+}
+
+
+.gallery-message {
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    19px;
+
+  line-height:
+    1.7;
+}
+
+
+/* MOSAICO DE FOTOS */
+
+.photo-gallery {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      1fr
+    );
+
+  grid-auto-rows:
+    260px;
+
+  gap:
+    18px;
+
+  width:
+    100%;
+
+  max-width:
+    850px;
+
+  margin:
+    auto;
+}
+
+
+.gallery-photo {
+  overflow:
+    hidden;
+
+  border:
+    1px solid
+    rgba(
+      240,
+      173,
+      64,
+      0.7
+    );
+
+  border-radius:
+    25px;
+
+  background:
+    white;
+
+  box-shadow:
+    0 15px 35px
+    rgba(
+      36,
+      91,
+      164,
+      0.15
+    );
+}
+
+
+.gallery-photo img {
+  width:
+    100%;
+
+  height:
+    100%;
+
+  display:
+    block;
+
+  object-fit:
+    cover;
+
+  object-position:
+    center center;
+
+  transition:
+    transform
+    0.6s ease;
+}
+
+
+.gallery-photo:hover img {
+  transform:
+    scale(
+      1.05
+    );
+}
+/* POSICIÓN INDIVIDUAL DE CADA FOTO */
+
+/* Foto grande izquierda */
+.gallery-photo:nth-child(1) img {
+    object-position: center center;
+}
+
+/* Foto superior derecha */
+.gallery-photo:nth-child(2) img {
+    object-position: center 60%;
+}
+
+/* Foto central derecha */
+.gallery-photo:nth-child(3) img {
+    object-position: center 15%;
+}
+
+/* Foto grande inferior */
+.gallery-photo:nth-child(4) img {
+    object-position: center 45%;
+}
+
+.gallery-photo-large {
+  grid-row:
+    span 2;
+}
+
+
+.gallery-photo-wide {
+  grid-column:
+    span 2;
+}
+/* GALERÍA EN CELULAR */
+
+@media (
+  max-width: 600px
+) {
+
+  .gallery-section {
+    padding:
+      75px 18px;
+  }
+
+
+  .gallery-heading {
+    margin-bottom:
+      40px;
+  }
+
+
+  .gallery-subtitle {
+    font-size:
+      20px;
+  }
+
+
+  .gallery-message {
+    font-size:
+      17px;
+  }
+
+
+  .photo-gallery {
+    grid-auto-rows:
+      210px;
+
+    gap:
+      12px;
+  }
+
+
+  .gallery-photo {
+    border-radius:
+      18px;
+  }
 
 }
 
-.background{
+/* GALERÍA */
 
-position:fixed;
+.gallery-section {
+  display: block;
+}
 
-inset:0;
+/* ==================================
+   CARRUSEL DE RECUERDOS
+================================== */
 
-background:linear-gradient(180deg,#ffffff,#edf6ff);
+.memory-carousel {
+    width: 100%;
+    max-width: 760px;
+    margin: 70px auto 20px;
+    text-align: center;
+}
 
-z-index:-2;
+.carousel-subtitle {
+    margin-bottom: 25px;
+
+    color: var(--dorado);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(20px, 3vw, 27px);
+
+    font-style: italic;
+}
+
+/* CONTENEDOR */
+
+.carousel-container {
+    position: relative;
+
+    width: 100%;
+    height: 520px;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        var(--dorado);
+
+    border-radius: 30px;
+
+    background: white;
+
+    box-shadow:
+        0 18px 40px
+        rgba(36, 91, 164, 0.15);
+}
+
+/* PISTA */
+
+.carousel-track {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* FOTOGRAFÍAS */
+
+.carousel-slide {
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 0.7s ease,
+        visibility 0.7s ease;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+    object-position: center;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #eef6ff
+        );
+}
+
+/* FLECHAS */
+
+.carousel-button {
+    position: absolute;
+
+    top: 50%;
+
+    z-index: 10;
+
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 50%;
+
+    color: white;
+
+    background:
+        rgba(36, 91, 164, 0.9);
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size: 38px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transform:
+        translateY(-50%);
+
+    box-shadow:
+        0 8px 20px
+        rgba(36, 91, 164, 0.3);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.carousel-button:hover {
+    background:
+        var(--azul);
+
+    transform:
+        translateY(-50%)
+        scale(1.08);
+}
+
+.carousel-prev {
+    left: 18px;
+}
+
+.carousel-next {
+    right: 18px;
+}
+
+/* PUNTOS */
+
+.carousel-dots {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 24px;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background:
+        rgba(36, 91, 164, 0.25);
+
+    cursor: pointer;
+
+    transition:
+        width 0.3s ease,
+        border-radius 0.3s ease,
+        background 0.3s ease;
+}
+
+.carousel-dot.active {
+    width: 30px;
+
+    border-radius: 20px;
+
+    background:
+        var(--azul);
+}
+/* CARRUSEL EN CELULAR */
+
+@media (max-width: 600px) {
+
+    .memory-carousel {
+        width: calc(100% - 30px);
+
+        margin:
+            55px auto
+            10px;
+    }
+
+    .carousel-container {
+        height: 430px;
+
+        border-radius: 24px;
+    }
+
+    .carousel-button {
+        width: 43px;
+        height: 43px;
+
+        font-size: 31px;
+    }
+
+    .carousel-prev {
+        left: 10px;
+    }
+
+    .carousel-next {
+        right: 10px;
+    }
+
+}
+/* ==================================
+   CONTEO REGRESIVO
+================================== */
+
+.countdown-section {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 90px 25px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(232, 185, 92, 0.65) 1.2px,
+      transparent 1.5px
+    ),
+    linear-gradient(
+      180deg,
+      #eaf5ff 0%,
+      #f8fbff 100%
+    );
+
+  background-size:
+    62px 62px,
+    100% 100%;
+}
+
+
+/* TARJETA */
+
+.countdown-card {
+  width: min(
+    100%,
+    850px
+  );
+
+  padding:
+    70px
+    45px;
+
+  border:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.65
+    );
+
+  border-radius:
+    38px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.88
+    );
+
+  box-shadow:
+    0 25px 65px
+    rgba(
+      36,
+      91,
+      164,
+      0.13
+    );
+}
+
+
+/* ESTRELLA */
+
+.countdown-star {
+  margin-bottom: 20px;
+
+  color:
+    var(--dorado);
+
+  font-size: 30px;
+}
+
+
+/* FRASE PEQUEÑA */
+
+.countdown-intro {
+  margin-bottom: 12px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      27px
+    );
+
+  font-style: italic;
+}
+
+
+/* TÍTULO */
+
+.countdown-card h2 {
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      38px,
+      6vw,
+      60px
+    );
+
+  font-weight: normal;
+
+  line-height: 1.15;
+}
+
+
+/* MENSAJE */
+
+.countdown-message {
+  margin-top: 20px;
+
+  color:
+    var(--texto);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    20px;
+
+  line-height: 1.6;
+}
+
+
+/* DIVISOR */
+
+.countdown-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin:
+    30px
+    auto
+    40px;
+
+  color:
+    var(--dorado);
+}
+
+.countdown-divider span {
+  width: 75px;
+  height: 1px;
+
+  background:
+    var(--dorado);
+}
+
+
+/* CONTENEDOR DE NÚMEROS */
+
+.countdown {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      1fr
+    );
+
+  gap: 18px;
+
+  width: 100%;
+}
+
+
+/* CADA NÚMERO */
+
+.countdown-item {
+  min-width: 0;
+
+  padding:
+    25px
+    12px;
+
+  border:
+    1px solid
+    rgba(
+      53,
+      111,
+      189,
+      0.16
+    );
+
+  border-radius:
+    25px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #edf6ff
+    );
+
+  box-shadow:
+    0 12px 25px
+    rgba(
+      36,
+      91,
+      164,
+      0.1
+    );
+}
+
+
+/* NÚMEROS */
+
+.countdown-item strong {
+  display: block;
+
+  color:
+    var(--azul);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      42px,
+      7vw,
+      70px
+    );
+
+  font-weight: normal;
+
+  line-height: 1;
+}
+
+
+/* DÍAS, HORAS, ETC. */
+
+.countdown-item span {
+  display: block;
+
+  margin-top: 12px;
+
+  color:
+    var(--azul-oscuro);
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+
+/* FECHA */
+
+.countdown-date {
+  margin-top: 40px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      27px
+    );
+
+  letter-spacing: 2px;
+}
+/* CONTEO EN CELULAR */
+
+@media (max-width: 600px) {
+
+  .countdown-section {
+    padding:
+      70px
+      16px;
+  }
+
+
+  .countdown-card {
+    padding:
+      55px
+      18px;
+
+    border-radius:
+      28px;
+  }
+
+
+  .countdown {
+    grid-template-columns:
+      repeat(
+        2,
+        1fr
+      );
+
+    gap:
+      12px;
+  }
+
+
+  .countdown-item {
+    padding:
+      22px
+      8px;
+
+    border-radius:
+      20px;
+  }
+
+
+  .countdown-item strong {
+    font-size:
+      48px;
+  }
+
+
+  .countdown-item span {
+    font-size:
+      12px;
+  }
 
 }
 
-.stars{
 
-position:absolute;
+/* La galería permanece oculta mientras
+   la invitación está cerrada */
 
-inset:0;
+.gallery-section {
+  display: none !important;
+}
 
-background-image:
-radial-gradient(#d9b451 1px,transparent 1px);
 
-background-size:70px 70px;
+/* La galería aparece al abrir el sobre */
 
-opacity:.5;
+body.invitation-open
+.gallery-section {
+  display: block !important;
+}
 
-animation:twinkle 3s infinite alternate;
+/* ==================================
+   VISIBILIDAD DEL CONTADOR
+================================== */
+
+/* Ocultar mientras el sobre está cerrado */
+
+.countdown-section {
+  display: none !important;
+}
+
+
+/* Mostrar después de abrir el sobre */
+
+body.invitation-open .countdown-section {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+/* ==================================
+   CONFIRMACIÓN DE ASISTENCIA
+================================== */
+
+.rsvp-section {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 55px 25px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+        circle,
+        rgba(232,185,92,.38) 1.2px,
+        transparent 1.5px
+    ),
+    linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f7fbff 45%,
+        #edf6ff 100%
+
+    );
+
+background-size:
+    60px 60px,
+    100% 100%;
+}
+
+
+/* TARJETA */
+
+.rsvp-card {
+  width: min(
+    100%,
+    760px
+  );
+
+  margin: 0 auto;
+
+  padding:
+    70px
+    45px;
+
+  border:
+    1px solid
+    rgba(232, 185, 92, 0.65);
+
+  border-radius:
+    42px;
+
+  background:
+    rgba(255, 255, 255, 0.94);
+
+  box-shadow:
+    0 12px 35px rgba(60, 95, 155, 0.08),
+    0 4px 12px rgba(60, 95, 155, 0.05);
+}
+
+
+/* ESTRELLA */
+
+.rsvp-icon {
+  margin-bottom: 22px;
+
+  color:
+    var(--dorado);
+
+  font-size: 32px;
+}
+
+
+/* FRASE SUPERIOR */
+
+.rsvp-intro {
+  margin-bottom: 15px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      27px
+    );
+
+  font-style: italic;
+}
+
+
+/* TÍTULO */
+
+.rsvp-card h2 {
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      40px,
+      6vw,
+      62px
+    );
+
+  font-weight: normal;
+
+  line-height: 1.15;
+}
+
+
+/* DIVISOR */
+
+.rsvp-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin:
+    32px
+    auto;
+
+  color:
+    var(--dorado);
+}
+
+.rsvp-divider span {
+  width: 75px;
+  height: 1px;
+
+  background:
+    var(--dorado);
+}
+
+
+/* MENSAJES */
+
+.rsvp-message {
+  max-width: 540px;
+
+  margin:
+    0
+    auto;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 21px;
+
+  line-height: 1.7;
+}
+
+.rsvp-request {
+  margin:
+    25px
+    auto
+    35px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 19px;
+
+  font-style: italic;
+}
+
+
+/* BOTÓN */
+
+.rsvp-button {
+  display: inline-flex;
+
+  justify-content: center;
+  align-items: center;
+
+  padding:
+    17px
+    38px;
+
+  border-radius:
+    999px;
+
+  color:
+    #ffffff !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3979ca,
+      #22589f
+    );
+
+  box-shadow:
+    0 12px 30px
+    rgba(36, 91, 212, 0.27);
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+  text-decoration: none !important;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.rsvp-button:hover {
+  transform:
+    translateY(-3px);
+
+  box-shadow:
+    0 17px 35px
+    rgba(36, 91, 212, 0.34);
+}
+
+
+/* DESPEDIDA */
+
+.rsvp-thanks {
+  margin-top: 35px;
+
+  color:
+    var(--azul);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 24px;
+
+  font-style: italic;
+}
+/* ==================================
+   VISIBILIDAD DE CONFIRMACIÓN
+================================== */
+
+/* Ocultar antes de abrir el sobre */
+
+.rsvp-section {
+  display: none !important;
+}
+
+
+/* Mostrar después de abrir el sobre */
+
+body.invitation-open .rsvp-section {
+  display: flex !important;
+}
+
+/* ==================================
+   DESPEDIDA FINAL
+================================== */
+
+.farewell-section {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 90px 25px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(232, 185, 92, 0.65) 1.2px,
+      transparent 1.5px
+    ),
+    linear-gradient(
+      180deg,
+      #eaf5ff 0%,
+      #f8fbff 100%
+    );
+
+  background-size:
+    62px 62px,
+    100% 100%;
+}
+
+
+/* CONTENIDO */
+
+.farewell-content {
+  width: min(
+    100%,
+    720px
+  );
+}
+
+
+/* ESTRELLA */
+
+.farewell-star {
+  margin-bottom: 25px;
+
+  color:
+    var(--dorado);
+
+  font-size: 32px;
+}
+
+
+/* FRASE SUPERIOR */
+
+.farewell-intro {
+  margin-bottom: 18px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      27px
+    );
+
+  font-style: italic;
+}
+
+
+/* TÍTULO */
+
+.farewell-content h2 {
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      48px,
+      7vw,
+      72px
+    );
+
+  font-weight: normal;
+
+  line-height: 1.1;
+}
+
+
+/* DIVISOR */
+
+.farewell-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin:
+    35px
+    auto;
+
+  color:
+    var(--dorado);
+}
+
+.farewell-divider span {
+  width: 75px;
+  height: 1px;
+
+  background:
+    var(--dorado);
+}
+
+
+/* MENSAJE */
+
+.farewell-message {
+  max-width: 560px;
+
+  margin:
+    0
+    auto
+    45px;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      18px,
+      2.5vw,
+      22px
+    );
+
+  line-height: 1.7;
+}
+
+
+/* CRUZ */
+
+.farewell-cross {
+  margin-bottom: 20px;
+
+  color:
+    var(--azul);
+
+  font-size: 42px;
+}
+
+
+/* NOMBRE */
+
+.farewell-name {
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      50px,
+      8vw,
+      78px
+    );
+
+  font-style: italic;
+
+  line-height: 1.1;
+}
+
+
+/* TIPO DE EVENTO */
+
+.farewell-event {
+  margin-top: 18px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 22px;
+
+  font-style: italic;
+}
+
+
+/* FECHA */
+
+.farewell-date {
+  margin-top: 25px;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 19px;
+
+  letter-spacing: 2px;
+}
+
+
+/* OCULTAR ANTES DE ABRIR EL SOBRE */
+
+.farewell-section {
+  display: none !important;
+}
+
+
+/* MOSTRAR AL ABRIR LA INVITACIÓN */
+
+body.invitation-open
+.farewell-section {
+  display: flex !important;
+}
+
+/* ==================================
+   BOTÓN FLOTANTE DE MÚSICA
+================================== */
+
+.music-button {
+  position: fixed;
+
+  right: 25px;
+  bottom: 25px;
+
+  width: 58px;
+  height: 58px;
+
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.65);
+
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4388df,
+      #245da9
+    );
+
+  box-shadow:
+    0 12px 30px
+    rgba(36, 91, 164, 0.35);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 27px;
+
+  cursor: pointer;
+
+  z-index: 9999;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+
+/* MOSTRAR AL ABRIR EL SOBRE */
+
+body.invitation-open
+.music-button {
+  display: flex;
+}
+
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.music-button:hover {
+  transform:
+    translateY(-3px)
+    scale(1.05);
+
+  box-shadow:
+    0 17px 35px
+    rgba(36, 91, 164, 0.42);
+}
+
+
+/* CUANDO LA MÚSICA ESTÁ PAUSADA */
+
+.music-button.paused {
+  opacity: 0.72;
+}
+
+
+/* MOVIMIENTO DE LA NOTA */
+
+.music-button:not(.paused) {
+  animation:
+    musicPulse
+    2s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes musicPulse {
+
+  0%,
+  100% {
+    transform:
+      scale(1);
+  }
+
+  50% {
+    transform:
+      scale(1.08);
+  }
 
 }
 
-@keyframes twinkle{
 
-from{
+/* AJUSTE PARA CELULAR */
 
-opacity:.3;
+@media (max-width: 600px) {
 
-}
+  .music-button {
+    right: 18px;
+    bottom: 18px;
 
-to{
+    width: 52px;
+    height: 52px;
 
-opacity:.8;
-
-}
-
-}
-
-.cloud{
-
-position:absolute;
-
-background:white;
-
-border-radius:100px;
-
-filter:blur(1px);
-
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-
-animation:float 16s linear infinite;
+    font-size: 24px;
+  }
 
 }
 
-.cloud::before{
+/* ==================================
+   BOTÓN AGREGAR AL CALENDARIO
+================================== */
 
-content:"";
+.calendar-button {
+  display: inline-flex;
 
-position:absolute;
+  justify-content: center;
+  align-items: center;
 
-background:white;
+  margin-top: 28px;
 
-width:60%;
+  padding:
+    15px
+    32px;
 
-height:100%;
+  border:
+    1px solid
+    rgba(36, 91, 164, 0.2);
 
-left:18%;
+  border-radius:
+    999px;
 
-top:-25px;
+  color:
+    #ffffff !important;
 
-border-radius:100px;
+  background:
+    linear-gradient(
+      135deg,
+      #3979ca,
+      #22589f
+    );
+
+  box-shadow:
+    0 12px 28px
+    rgba(36, 91, 164, 0.24);
+
+  font-size:
+    16px;
+
+  font-weight:
+    bold;
+
+  text-decoration:
+    none !important;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.calendar-button:hover {
+  transform:
+    translateY(-3px);
+
+  box-shadow:
+    0 17px 34px
+    rgba(36, 91, 164, 0.34);
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (max-width: 600px) {
+
+  .calendar-button {
+    margin-top:
+      22px;
+
+    padding:
+      14px
+      27px;
+
+    font-size:
+      14px;
+  }
 
 }
 
-.cloud::after{
+/* ==================================
+   BOTÓN VOLVER ARRIBA
+================================== */
 
-content:"";
+.back-to-top {
+  position: fixed;
 
-position:absolute;
+  right: 25px;
+  bottom: 95px;
 
-background:white;
+  z-index: 9998;
 
-width:35%;
+  width: 50px;
+  height: 50px;
 
-height:70%;
+  display: flex;
 
-left:55%;
+  justify-content: center;
+  align-items: center;
 
-top:-15px;
+  border:
+    1px solid
+    rgba(232, 185, 92, 0.7);
 
-border-radius:100px;
+  border-radius: 50%;
+
+  color:
+    #2d5c9e;
+
+  background:
+    rgba(255, 255, 255, 0.94);
+
+  box-shadow:
+    0 10px 25px
+    rgba(36, 91, 164, 0.2);
+
+  font-size: 25px;
+
+  cursor: pointer;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform:
+    translateY(15px);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+/* MOSTRAR DESPUÉS DE BAJAR */
+
+.back-to-top.visible {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translateY(0);
+}
+
+
+.back-to-top:hover {
+  transform:
+    translateY(-3px);
+
+  box-shadow:
+    0 14px 30px
+    rgba(36, 91, 164, 0.28);
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (max-width: 600px) {
+
+  .back-to-top {
+    right: 19px;
+    bottom: 82px;
+
+    width: 45px;
+    height: 45px;
+
+    font-size: 22px;
+  }
 
 }
 
-.cloud1{
+/* ==================================
+   CÓDIGO DE VESTIMENTA
+================================== */
 
-width:230px;
+.dress-code-section {
+  width: 100%;
+  min-height: 85vh;
 
-height:65px;
+  display: none;
 
-top:10%;
+  justify-content: center;
+  align-items: center;
 
-left:-80px;
+  padding: 80px 25px;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f8fbff,
+      #eaf5ff
+    );
+}
+
+
+/* MOSTRAR AL ABRIR LA INVITACIÓN */
+
+body.invitation-open
+.dress-code-section {
+  display: flex;
+}
+
+
+/* TARJETA */
+
+.dress-code-card {
+  width: min(
+    100%,
+    700px
+  );
+
+  padding:
+    65px
+    40px;
+
+  border:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.7
+    );
+
+  border-radius: 38px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.9
+    );
+
+  box-shadow:
+    0 22px 55px
+    rgba(
+      36,
+      91,
+      164,
+      0.12
+    );
+}
+
+
+/* DETALLE SUPERIOR */
+
+.dress-code-icon {
+  margin-bottom: 22px;
+
+  color:
+    var(--dorado);
+
+  font-size: 32px;
+}
+
+
+/* FRASE PEQUEÑA */
+
+.dress-code-intro {
+  margin-bottom: 15px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      26px
+    );
+
+  font-style: italic;
+}
+
+
+/* TÍTULO */
+
+.dress-code-card h2 {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      40px,
+      6vw,
+      60px
+    );
+
+  font-weight: normal;
+
+  line-height: 1.15;
+}
+
+
+/* DIVISOR */
+
+.dress-code-divider {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin:
+    32px
+    auto;
+
+  color:
+    var(--dorado);
+}
+
+
+.dress-code-divider span {
+  width: 75px;
+  height: 1px;
+
+  background:
+    var(--dorado);
+}
+
+
+/* TIPO DE VESTIMENTA */
+
+.dress-code-type {
+  color:
+    var(--azul);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      28px,
+      4vw,
+      38px
+    );
+
+  font-style: italic;
+}
+
+
+/* MENSAJE */
+
+.dress-code-message {
+  max-width: 500px;
+
+  margin:
+    25px
+    auto
+    0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 19px;
+
+  line-height: 1.6;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+  .dress-code-section {
+    min-height: 75vh;
+
+    padding:
+      65px
+      16px;
+  }
+
+
+  .dress-code-card {
+    padding:
+      55px
+      22px;
+
+    border-radius:
+      28px;
+  }
+
+
+  .dress-code-message {
+    font-size:
+      17px;
+  }
 
 }
 
-.cloud2{
+/* ==================================
+   MESA DE REGALOS
+================================== */
 
-width:170px;
+.gift-section {
+  width: 100%;
+  min-height: 85vh;
 
-height:55px;
+  display: none;
 
-top:45%;
+  justify-content: center;
+  align-items: center;
 
-right:-60px;
+  padding: 80px 25px;
 
-animation-duration:20s;
+  text-align: center;
+
+  background:
+    linear-gradient(
+      180deg,
+      #eaf5ff,
+      #f8fbff
+    );
+}
+
+
+/* MOSTRAR AL ABRIR LA INVITACIÓN */
+
+body.invitation-open
+.gift-section {
+  display: flex;
+}
+
+
+/* TARJETA */
+
+.gift-card {
+  width: min(
+    100%,
+    700px
+  );
+
+  padding:
+    65px
+    40px;
+
+  border:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.7
+    );
+
+  border-radius: 38px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.9
+    );
+
+  box-shadow:
+    0 22px 55px
+    rgba(
+      36,
+      91,
+      164,
+      0.12
+    );
+}
+
+
+/* ESTRELLA */
+
+.gift-icon {
+  margin-bottom: 22px;
+
+  color:
+    var(--dorado);
+
+  font-size: 32px;
+}
+
+
+/* FRASE SUPERIOR */
+
+.gift-intro {
+  margin-bottom: 15px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      26px
+    );
+
+  font-style: italic;
+}
+
+
+/* TÍTULO */
+
+.gift-card h2 {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      40px,
+      6vw,
+      60px
+    );
+
+  font-weight: normal;
+
+  line-height: 1.15;
+}
+
+
+/* DIVISOR */
+
+.gift-divider {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin:
+    32px
+    auto;
+
+  color:
+    var(--dorado);
+}
+
+
+.gift-divider span {
+  width: 75px;
+  height: 1px;
+
+  background:
+    var(--dorado);
+}
+
+
+/* MENSAJE */
+
+.gift-message {
+  max-width: 520px;
+
+  margin:
+    0
+    auto;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 19px;
+
+  line-height: 1.7;
+}
+
+
+/* SOBRE */
+
+.gift-envelope {
+  margin:
+    35px
+    auto
+    15px;
+
+  color:
+    var(--azul);
+
+  font-size: 55px;
+}
+
+
+/* LLUVIA DE SOBRES */
+
+.gift-option {
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      27px,
+      4vw,
+      37px
+    );
+
+  font-style: italic;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+  .gift-section {
+    min-height: 75vh;
+
+    padding:
+      65px
+      16px;
+  }
+
+
+  .gift-card {
+    padding:
+      55px
+      22px;
+
+    border-radius:
+      28px;
+  }
+
+
+  .gift-message {
+    font-size:
+      17px;
+  }
 
 }
 
-.cloud3{
+/* ==================================
+   TALLA DE ROPA
+================================== */
 
-width:260px;
+.gift-size {
+  width: min(
+    100%,
+    360px
+  );
 
-height:70px;
+  margin:
+    35px
+    auto
+    0;
 
-bottom:8%;
+  padding:
+    25px
+    20px;
 
-left:15%;
+  border-top:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.55
+    );
 
-animation-duration:24s;
+  color:
+    var(--azul-oscuro);
+
+  text-align:
+    center;
+}
+
+
+.gift-size-icon {
+  display:
+    block;
+
+  margin-bottom:
+    10px;
+
+  color:
+    var(--dorado);
+
+  font-size:
+    24px;
+}
+
+
+.gift-size p {
+  margin:
+    0
+    0
+    10px;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    18px;
+
+  font-style:
+    italic;
+}
+
+
+.gift-size strong {
+  display:
+    inline-block;
+
+  padding:
+    10px
+    25px;
+
+  border-radius:
+    999px;
+
+  color:
+    #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3979ca,
+      #22589f
+    );
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    22px;
+
+  font-weight:
+    normal;
+
+  box-shadow:
+    0 10px 22px
+    rgba(
+      36,
+      91,
+      164,
+      0.2
+    );
+}
+
+/* ==================================
+   PADRINOS
+================================== */
+
+.godparents-section {
+  width: 100%;
+  min-height: 90vh;
+
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  padding:
+    85px
+    25px;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      180deg,
+      #eaf5ff,
+      #f8fbff
+    );
+}
+
+
+/* MOSTRAR DESPUÉS DE ABRIR EL SOBRE */
+
+body.invitation-open
+.godparents-section {
+  display: flex;
+}
+
+
+/* TARJETA */
+
+.godparents-card {
+  width: min(
+    100%,
+    720px
+  );
+
+  padding:
+    70px
+    45px;
+
+  border:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.7
+    );
+
+  border-radius:
+    38px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.9
+    );
+
+  box-shadow:
+    0 24px 60px
+    rgba(
+      36,
+      91,
+      164,
+      0.13
+    );
+}
+
+
+/* ESTRELLA */
+
+.godparents-icon {
+  margin-bottom: 22px;
+
+  color:
+    var(--dorado);
+
+  font-size: 32px;
+}
+
+
+/* FRASE SUPERIOR */
+
+.godparents-intro {
+  margin-bottom: 15px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      27px
+    );
+
+  font-style: italic;
+}
+
+
+/* TÍTULO */
+
+.godparents-card h2 {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      43px,
+      6vw,
+      64px
+    );
+
+  font-weight: normal;
+
+  line-height: 1.15;
+}
+
+
+/* DIVISOR */
+
+.godparents-divider {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin:
+    32px
+    auto
+    40px;
+
+  color:
+    var(--dorado);
+}
+
+
+.godparents-divider span {
+  width: 75px;
+  height: 1px;
+
+  background:
+    var(--dorado);
+}
+
+
+/* PADRINO Y MADRINA */
+
+.godparent-title {
+  margin-bottom: 8px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 19px;
+
+  font-style: italic;
+}
+
+
+.godparent h3 {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      29px,
+      4.5vw,
+      42px
+    );
+
+  font-weight: normal;
+}
+
+
+/* SÍMBOLO & */
+
+.godparents-and {
+  margin:
+    24px
+    auto;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 35px;
+
+  font-style: italic;
+}
+
+
+/* MENSAJE */
+
+.godparents-message {
+  max-width: 520px;
+
+  margin:
+    42px
+    auto
+    25px;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 19px;
+
+  font-style: italic;
+
+  line-height: 1.7;
+}
+
+
+/* CRUZ */
+
+.godparents-cross {
+  color:
+    var(--azul);
+
+  font-size: 35px;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+  .godparents-section {
+    min-height: 80vh;
+
+    padding:
+      65px
+      16px;
+  }
+
+
+  .godparents-card {
+    padding:
+      55px
+      22px;
+
+    border-radius:
+      28px;
+  }
+
+
+  .godparents-message {
+    font-size:
+      17px;
+  }
 
 }
 
-@keyframes float{
+/* ==================================
+   RECOMENDACIONES
+================================== */
 
-0%{
+.tips-section {
+  width: 100%;
+  min-height: 90vh;
 
-transform:translateX(-100px);
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  padding:
+    85px
+    25px;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      180deg,
+      #eaf5ff,
+      #f8fbff
+    );
+}
+
+
+/* MOSTRAR AL ABRIR EL SOBRE */
+
+body.invitation-open
+.tips-section {
+  display: flex;
+}
+
+
+/* TARJETA */
+
+.tips-card {
+  width: min(
+    100%,
+    760px
+  );
+
+  padding:
+    70px
+    45px;
+
+  border:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.7
+    );
+
+  border-radius:
+    38px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.9
+    );
+
+  box-shadow:
+    0 24px 60px
+    rgba(
+      36,
+      91,
+      164,
+      0.13
+    );
+}
+
+
+/* ENCABEZADO */
+
+.tips-icon {
+  margin-bottom: 22px;
+
+  color:
+    var(--dorado);
+
+  font-size: 32px;
+}
+
+
+.tips-intro {
+  margin-bottom: 15px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      27px
+    );
+
+  font-style: italic;
+}
+
+
+.tips-card h2 {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      42px,
+      6vw,
+      62px
+    );
+
+  font-weight: normal;
+}
+
+
+/* DIVISOR */
+
+.tips-divider {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin:
+    32px
+    auto
+    42px;
+
+  color:
+    var(--dorado);
+}
+
+
+.tips-divider span {
+  width: 75px;
+  height: 1px;
+
+  background:
+    var(--dorado);
+}
+
+
+/* LISTA */
+
+.tips-list {
+  display: grid;
+
+  gap: 18px;
+
+  text-align: left;
+}
+
+
+.tip-item {
+  display: grid;
+
+  grid-template-columns:
+    55px
+    1fr;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding:
+    22px
+    24px;
+
+  border:
+    1px solid
+    rgba(
+      36,
+      91,
+      164,
+      0.12
+    );
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #f2f8ff
+    );
+}
+
+
+.tip-symbol {
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  color:
+    #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4388df,
+      #245da9
+    );
+
+  font-size: 25px;
+}
+
+
+.tip-item h3 {
+  margin:
+    0
+    0
+    7px;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 22px;
+
+  font-weight: normal;
+}
+
+
+.tip-item p {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-size: 16px;
+
+  line-height: 1.55;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+  .tips-section {
+    padding:
+      65px
+      16px;
+  }
+
+
+  .tips-card {
+    padding:
+      55px
+      18px;
+
+    border-radius:
+      28px;
+  }
+
+
+  .tip-item {
+    grid-template-columns:
+      45px
+      1fr;
+
+    gap: 13px;
+
+    padding:
+      19px
+      15px;
+  }
+
+
+  .tip-symbol {
+    width: 43px;
+    height: 43px;
+
+    font-size: 21px;
+  }
+
+
+  .tip-item h3 {
+    font-size: 19px;
+  }
+
+
+  .tip-item p {
+    font-size: 14px;
+  }
 
 }
 
-100%{
 
-transform:translateX(calc(100vw + 200px));
+/* ==================================
+   PAPÁS
+================================== */
+
+.parents-section {
+  width: 100%;
+  min-height: 90vh;
+
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  padding:
+    55px
+    25px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+        circle,
+        rgba(232,185,92,.38) 1.2px,
+        transparent 1.5px
+    ),
+    linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f7fbff 45%,
+        #edf6ff 100%
+    );
+
+background-size:
+    60px 60px,
+    100% 100%;
+}
+
+
+/* MOSTRAR AL ABRIR LA INVITACIÓN */
+
+body.invitation-open
+.parents-section {
+  display: flex;
+}
+
+
+/* TARJETA */
+
+.parents-card {
+  width: min(
+    100%,
+    760px
+  );
+
+  margin: 0 auto;
+
+  padding:
+    70px
+    45px;
+
+  border:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.7
+    );
+
+  border-radius:
+    42px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.94
+    );
+
+  box-shadow:
+    0 12px 35px rgba(60, 95, 155, 0.08),
+    0 4px 12px rgba(60, 95, 155, 0.05);
+}
+
+
+/* ESTRELLA */
+
+.parents-icon {
+  margin-bottom: 22px;
+
+  color:
+    var(--dorado);
+
+  font-size: 32px;
+}
+
+
+/* FRASE SUPERIOR */
+
+.parents-intro {
+  max-width: 520px;
+
+  margin:
+    0
+    auto
+    15px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      20px,
+      3vw,
+      27px
+    );
+
+  font-style: italic;
+
+  line-height: 1.5;
+}
+
+
+/* TÍTULO */
+
+.parents-card h2 {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      43px,
+      6vw,
+      64px
+    );
+
+  font-weight: normal;
+
+  line-height: 1.15;
+}
+
+
+/* DIVISOR */
+
+.parents-divider {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 15px;
+
+  margin:
+    32px
+    auto
+    40px;
+
+  color:
+    var(--dorado);
+}
+
+
+.parents-divider span {
+  width: 75px;
+  height: 1px;
+
+  background:
+    var(--dorado);
+}
+
+
+/* MAMÁ Y PAPÁ */
+
+.parent-title {
+  margin-bottom: 8px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 19px;
+
+  font-style: italic;
+}
+
+
+.parent h3 {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      29px,
+      4.5vw,
+      42px
+    );
+
+  font-weight: normal;
+}
+
+
+/* SÍMBOLO & */
+
+.parents-and {
+  margin:
+    24px
+    auto;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 35px;
+
+  font-style: italic;
+}
+
+
+/* MENSAJE */
+
+.parents-message {
+  max-width: 520px;
+
+  margin:
+    42px
+    auto
+    22px;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 19px;
+
+  font-style: italic;
+
+  line-height: 1.7;
+}
+
+
+/* CORAZÓN */
+
+.parents-heart {
+  color:
+    var(--azul);
+
+  font-size: 31px;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+  .parents-section {
+    min-height: 80vh;
+
+    padding:
+      65px
+      16px;
+  }
+
+
+  .parents-card {
+    padding:
+      55px
+      22px;
+
+    border-radius:
+      28px;
+  }
+
+
+  .parents-message {
+    font-size:
+      17px;
+  }
 
 }
 
+
+/* ==================================
+   MENÚ FLOTANTE
+================================== */
+
+.floating-menu {
+  position: fixed;
+
+  left: 22px;
+  bottom: 22px;
+
+  z-index: 9999;
+
+  display: none;
 }
 
-.welcome{
 
-text-align:center;
+/* MOSTRAR AL ABRIR */
 
-max-width:600px;
+body.invitation-open
+.floating-menu {
+  display: block;
+}
 
-padding:30px;
+
+/* BOTÓN */
+
+.menu-button {
+  position: relative;
+
+  z-index: 2;
+
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.7
+    );
+
+  border-radius: 50%;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4388df,
+      #245da9
+    );
+
+  box-shadow:
+    0 12px 28px
+    rgba(
+      36,
+      91,
+      164,
+      0.32
+    );
+
+  font-size: 23px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+/* MENÚ ABIERTO */
+
+.floating-menu.open
+.menu-button {
+  transform:
+    rotate(90deg);
+}
+
+
+/* OPCIONES */
+
+.menu-options {
+  position: absolute;
+
+  left: 0;
+  bottom: 68px;
+
+  width: 155px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  padding: 10px;
+
+  border:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.55
+    );
+
+  border-radius: 20px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.97
+    );
+
+  box-shadow:
+    0 16px 35px
+    rgba(
+      36,
+      91,
+      164,
+      0.2
+    );
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform:
+    translateY(15px);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+/* MOSTRAR OPCIONES */
+
+.floating-menu.open
+.menu-options {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform:
+    translateY(0);
+}
+
+
+/* ENLACES */
+
+.menu-options a {
+  padding:
+    11px
+    14px;
+
+  border-radius: 13px;
+
+  color:
+    var(--azul-oscuro);
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  text-align: left;
+
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease;
+}
+
+
+.menu-options a:hover {
+  background:
+    #eaf5ff;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+  .floating-menu {
+    left: 17px;
+    bottom: 17px;
+  }
+
+
+  .menu-button {
+    width: 51px;
+    height: 51px;
+
+    font-size: 21px;
+  }
 
 }
 
-.cross{
 
-font-size:45px;
+/* ==================================
+   ANIMACIONES AL DESPLAZARSE
+================================== */
 
-color:#356ab4;
+/* ESTADO INICIAL */
 
-display:block;
+.reveal {
+  opacity: 0;
 
-margin-bottom:25px;
+  transform:
+    translateY(35px);
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+
+  will-change:
+    opacity,
+    transform;
+}
+
+
+/* CUANDO EL ELEMENTO APARECE */
+
+.reveal.visible {
+  opacity: 1;
+
+  transform:
+    translateY(0);
+}
+
+
+/* RESPETAR CONFIGURACIÓN
+   DE MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .reveal {
+    opacity: 1;
+
+    transform: none;
+
+    transition: none;
+  }
 
 }
 
-.phrase{
 
-font-family:'Cormorant Garamond',serif;
+/* ==================================
+   PROGRESO DE LA INVITACIÓN
+================================== */
 
-font-size:34px;
+.scroll-progress {
+  position: fixed;
 
-line-height:1.5;
+  top: 0;
+  right: 0;
 
-color:#35538b;
+  z-index: 9997;
 
-margin-bottom:60px;
+  width: 5px;
+  height: 100vh;
+
+  display: none;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.35
+    );
+}
+
+
+/* MOSTRAR AL ABRIR EL SOBRE */
+
+body.invitation-open
+.scroll-progress {
+  display: block;
+}
+
+
+/* BARRA QUE VA CRECIENDO */
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 0%;
+
+  border-radius:
+    0
+    0
+    10px
+    10px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #e8b95c,
+      #4388df,
+      #245da9
+    );
+
+  box-shadow:
+    0 0 10px
+    rgba(
+      67,
+      136,
+      223,
+      0.45
+    );
+
+  transition:
+    height 0.15s
+    ease-out;
+}
+
+
+/* MÁS DELGADA EN CELULAR */
+
+@media (max-width: 600px) {
+
+  .scroll-progress {
+    width: 3px;
+  }
 
 }
 
-.envelope{
 
-width:190px;
+/* ==================================
+   PANTALLA DE CARGA
+================================== */
 
-height:120px;
+.loader {
+  position: fixed;
 
-margin:auto;
+  inset: 0;
 
-position:relative;
+  z-index: 20000;
 
-cursor:pointer;
+  display: flex;
 
-transition:.5s;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(232, 185, 92, 0.55) 1px,
+      transparent 1.5px
+    ),
+    linear-gradient(
+      180deg,
+      #eaf5ff,
+      #ffffff
+    );
+
+  background-size:
+    55px 55px,
+    100% 100%;
+
+  opacity: 1;
+
+  visibility: visible;
+
+  transition:
+    opacity 0.7s ease,
+    visibility 0.7s ease;
+}
+
+
+/* OCULTAR AL TERMINAR DE CARGAR */
+
+.loader.hidden {
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+}
+
+
+/* CONTENIDO */
+
+.loader-content {
+  width: min(
+    100%,
+    450px
+  );
+}
+
+
+/* ESTRELLA */
+
+.loader-star {
+  margin-bottom: 18px;
+
+  color:
+    var(--dorado);
+
+  font-size: 34px;
+
+  animation:
+    loaderStar
+    1.8s
+    ease-in-out
+    infinite;
+}
+
+
+/* NOMBRE */
+
+.loader-name {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      52px,
+      10vw,
+      78px
+    );
+
+  font-style: italic;
+}
+
+
+/* MENSAJE */
+
+.loader-message {
+  margin-top: 18px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 18px;
+
+  font-style: italic;
+}
+
+
+/* LÍNEA DE CARGA */
+
+.loader-line {
+  width: 190px;
+  height: 3px;
+
+  margin:
+    30px
+    auto
+    0;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background:
+    rgba(
+      36,
+      91,
+      164,
+      0.12
+    );
+}
+
+
+.loader-line span {
+  display: block;
+
+  width: 45%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #e8b95c,
+      #4388df
+    );
+
+  animation:
+    loaderLine
+    1.5s
+    ease-in-out
+    infinite;
+}
+
+
+/* ANIMACIONES */
+
+@keyframes loaderStar {
+
+  0%,
+  100% {
+    opacity: 0.55;
+
+    transform:
+      scale(0.9)
+      rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      scale(1.15)
+      rotate(18deg);
+  }
 
 }
 
-.envelope:hover{
 
-transform:scale(1.05);
+@keyframes loaderLine {
 
-}
+  0% {
+    transform:
+      translateX(-120%);
+  }
 
-.letter{
-
-position:absolute;
-
-inset:0;
-
-background:white;
-
-border-radius:12px;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-font-size:45px;
-
-box-shadow:0 15px 40px rgba(0,0,0,.18);
+  100% {
+    transform:
+      translateX(270%);
+  }
 
 }
 
-.flap{
 
-position:absolute;
+/* ==================================
+   ESTRELLAS AL ABRIR LA INVITACIÓN
+================================== */
 
-width:100%;
+.celebration-star {
+  position: fixed;
 
-height:60px;
+  top: -30px;
 
-background:#356ab4;
+  z-index: 15000;
 
-clip-path:polygon(0 0,50% 100%,100% 0);
+  pointer-events: none;
 
-z-index:5;
+  user-select: none;
+
+  opacity: 0;
+
+  animation:
+    starFall
+    var(--duration)
+    ease-in
+    forwards;
+}
+
+
+/* CAÍDA DE LAS ESTRELLAS */
+
+@keyframes starFall {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(-20px)
+      rotate(0deg)
+      scale(0.7);
+  }
+
+
+  12% {
+    opacity: 1;
+  }
+
+
+  85% {
+    opacity: 0.95;
+  }
+
+
+  100% { 
+    opacity: 0;
+
+    transform:
+      translateY(105vh)
+      rotate(420deg)
+      scale(1.15);
+  }
 
 }
 
-button{
 
-margin-top:50px;
+/* REDUCIR MOVIMIENTO
+   SI EL DISPOSITIVO LO SOLICITA */
 
-padding:18px 45px;
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
 
-border:none;
-
-border-radius:60px;
-
-background:#356ab4;
-
-color:white;
-
-font-size:18px;
-
-cursor:pointer;
-
-box-shadow:0 10px 25px rgba(53,106,180,.35);
-
-transition:.35s;
+  .celebration-star {
+    display: none;
+  }
 
 }
 
-button:hover{
 
-transform:translateY(-4px);
+/* ==================================
+   COMPARTIR INVITACIÓN
+================================== */
+
+.share-button {
+  display: inline-flex;
+
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 35px;
+
+  padding:
+    15px
+    32px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.65);
+
+  border-radius: 999px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4388df,
+      #245da9
+    );
+
+  box-shadow:
+    0 12px 28px
+    rgba(36, 91, 164, 0.25);
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.share-button:hover {
+  transform:
+    translateY(-3px);
+
+  box-shadow:
+    0 17px 35px
+    rgba(36, 91, 164, 0.35);
+}
+
+
+/* MENSAJE DE CONFIRMACIÓN */
+
+.share-message {
+  min-height: 22px;
+
+  margin-top: 15px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 16px;
+
+  font-style: italic;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+  .share-button {
+    padding:
+      14px
+      27px;
+
+    font-size: 14px;
+  }
 
 }
 
-@media(max-width:768px){
 
-.phrase{
+/* ==================================
+   BLOQUEAR DESPLAZAMIENTO AL INICIO
+================================== */
 
-font-size:27px;
+/* Mientras el sobre está cerrado */
+
+body:not(.invitation-open) {
+  overflow: hidden;
+}
+
+
+/* Cuando se abre la invitación */
+
+body.invitation-open {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+/* ==================================
+   TRANSICIÓN AL ABRIR LA INVITACIÓN
+================================== */
+
+/* Pantalla del sobre */
+
+.welcome-screen {
+  transition:
+    opacity 0.9s ease,
+    visibility 0.9s ease,
+    transform 0.9s ease;
+}
+
+
+/* Desvanecer la pantalla inicial */
+
+body.invitation-open
+.welcome-screen {
+  opacity: 0;
+
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform:
+    scale(1.03);
+
+  transition-delay:
+    1.8s,
+    1.8s,
+    1.8s;
+}
+
+
+/* La portada interior inicia suavemente */
+
+#invitationContent {
+  opacity: 0;
+
+  transform:
+    translateY(25px);
+
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+
+/* Mostrar la invitación */
+
+body.invitation-open
+#invitationContent {
+  opacity: 1;
+
+  transform:
+    translateY(0);
+
+  transition-delay:
+    2.1s;
+}
+
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .welcome-screen,
+  #invitationContent {
+    transition: none;
+  }
 
 }
 
-.envelope{
 
-transform:scale(.9);
+/* ==================================
+   INDICADOR PARA DESLIZAR
+================================== */
+
+.scroll-hint {
+  position: fixed;
+
+  left: 50%;
+  bottom: 35px;
+
+  z-index: 9998;
+
+  display: none;
+
+  width: max-content;
+
+  margin: 0;
+
+  color:
+    var(--dorado);
+
+  text-align: center;
+
+  opacity: 0;
+
+  transform:
+    translateX(-50%);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+
+/* MOSTRAR DESPUÉS DE ABRIR */
+
+body.invitation-open
+.scroll-hint {
+  display: block;
+
+  animation:
+    showScrollHint
+    0.8s
+    ease
+    2.5s
+    forwards;
+}
+
+
+/* TEXTO */
+
+.scroll-hint span {
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: 16px;
+
+  font-style: italic;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* FLECHA */
+
+.scroll-hint-arrow {
+  margin-top: 8px;
+
+  color:
+    var(--azul);
+
+  font-size: 28px;
+
+  animation:
+    scrollHintBounce
+    1.5s
+    ease-in-out
+    infinite;
+}
+
+
+/* OCULTAR AL COMENZAR A BAJAR */
+
+.scroll-hint.hidden {
+  opacity: 0 !important;
+
+  visibility: hidden;
+
+  transform:
+    translateY(10px);
+
+  pointer-events: none;
+}
+
+
+/* APARICIÓN */
+
+@keyframes showScrollHint {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateX(-50%)
+      translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(-50%)
+      translateY(0);
+  }
 
 }
+
+
+/* MOVIMIENTO DE LA FLECHA */
+
+@keyframes scrollHintBounce {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(9px);
+  }
+
+}
+
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .scroll-hint,
+  .scroll-hint-arrow {
+    animation: none;
+  }
+
+}
+
+/* ==================================
+   CORRECCIÓN FINAL:
+   INDICADOR PARA DESLIZAR
+================================== */
+
+.scroll-hint {
+  position: fixed !important;
+
+  left: 50% !important;
+  bottom: 32px !important;
+
+  z-index: 15000 !important;
+
+  display: none !important;
+
+  width: max-content;
+
+  margin: 0 !important;
+
+  color:
+    var(--dorado);
+
+  text-align: center;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform:
+    translateX(-50%) !important;
+
+  pointer-events: none;
+}
+
+
+/* MOSTRAR AL ABRIR */
+
+body.invitation-open
+.scroll-hint:not(.hidden) {
+  display: block !important;
+
+  opacity: 1 !important;
+
+  visibility: visible !important;
+
+  transform:
+    translateX(-50%) !important;
+
+  animation:
+    scrollHintEntrance
+    0.8s
+    ease
+    2.5s
+    both !important;
+}
+
+
+/* ENTRADA */
+
+@keyframes scrollHintEntrance {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateX(-50%)
+      translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(-50%)
+      translateY(0);
+  }
+
+}
+
+
+/* OCULTAR CUANDO
+   LA PERSONA DESLICE */
+
+.scroll-hint.hidden {
+  display: none !important;
+
+  opacity: 0 !important;
+
+  visibility: hidden !important;
+}
+
+
+/* ==================================
+   POSICIÓN DEFINITIVA DEL INDICADOR
+================================== */
+
+body.invitation-open
+#scrollHint {
+  position: fixed !important;
+
+  left: 50% !important;
+  bottom: 45px !important;
+
+  z-index: 99999 !important;
+
+  display: flex !important;
+
+  flex-direction: column;
+  align-items: center;
+
+  width: auto !important;
+
+  margin: 0 !important;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform:
+    translateX(-50%) !important;
+
+  animation:
+  showScrollIndicator
+  0.7s
+  ease
+  3.2s
+  both !important;
+
+  pointer-events: none;
+}
+
+
+/* APARICIÓN SUAVE DEL INDICADOR */
+
+@keyframes showScrollIndicator {
+
+  from {
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+      translateX(-50%)
+      translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+      translateX(-50%)
+      translateY(0);
+  }
+
+}
+
+
+#scrollHint .scroll-hint-arrow {
+  margin-top: 5px;
+}
+
+
+/* OCULTAR INDICADOR DESPUÉS DE DESLIZAR */
+
+body.invitation-open
+#scrollHint.hidden {
+  opacity: 0 !important;
+
+  visibility: hidden !important;
+
+  pointer-events: none !important;
+
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+
+/* RETRASAR EL INDICADOR
+   HASTA QUE TERMINE EL SOBRE */
+
+body.invitation-open
+#scrollHint:not(.hidden) {
+  opacity: 0;
+
+  visibility: hidden;
+
+  animation:
+    mostrarIndicadorDespues
+    0.7s
+    ease
+    4.5s
+    forwards !important;
+}
+
+
+@keyframes mostrarIndicadorDespues {
+
+  from {
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+      translateX(-50%)
+      translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+      translateX(-50%)
+      translateY(0);
+  }
+
+}
+
+
+/* MANTENERLO OCULTO DESPUÉS DE DESLIZAR */
+
+body.invitation-open
+#scrollHint.hidden {
+  opacity: 0 !important;
+
+  visibility: hidden !important;
+
+  animation: none !important;
+}
+
+
+/* ==================================
+   INDICADOR: CONFIGURACIÓN FINAL
+================================== */
+
+body.invitation-open #scrollHint {
+  position: fixed !important;
+
+  left: 50% !important;
+  bottom: 45px !important;
+
+  z-index: 99999 !important;
+
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+
+  width: max-content !important;
+  margin: 0 !important;
+
+  pointer-events: none;
+
+  transform:
+    translateX(-50%) !important;
+
+  opacity: 0 !important;
+
+  visibility: hidden !important;
+
+  animation: none !important;
+}
+
+
+@keyframes mostrarIndicadorFinal {
+
+  0% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  99% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+}
+
+
+/* DESAPARECER SUAVEMENTE AL DESLIZAR */
+
+body.invitation-open #scrollHint.hidden {
+  display: flex !important;
+
+  opacity: 0 !important;
+
+  visibility: visible !important;
+
+  animation: none !important;
+
+  transition:
+    opacity 0.7s ease !important;
+}
+
+
+/* MOSTRAR EL INDICADOR
+   DESPUÉS DE TERMINAR LA APERTURA */
+
+body.invitation-open
+#scrollHint.show:not(.hidden) {
+  opacity: 1 !important;
+
+  visibility: visible !important;
+
+  transition:
+    opacity 0.7s ease !important;
+}
+
+/* ==================================
+   MOSTRAR INDICADOR CON RETRASO
+================================== */
+
+/* Mantener oculto mientras abre el sobre */
+
+body.invitation-open
+#scrollHint {
+  opacity: 0 !important;
+
+  visibility: hidden !important;
+
+  animation: none !important;
+}
+
+
+/* Mostrar cuando JavaScript
+   agregue la clase "show" */
+
+body.invitation-open
+#scrollHint.show:not(.hidden) {
+  opacity: 1 !important;
+
+  visibility: visible !important;
+
+  transition:
+    opacity 0.7s ease !important;
+}
+
+
+/* Ocultar suavemente al deslizar */
+
+body.invitation-open
+#scrollHint.hidden {
+  opacity: 0 !important;
+
+  visibility: hidden !important;
+
+  transition:
+    opacity 0.7s ease !important;
+}
+
+
+/* ==================================
+   FIRMA DE LA FAMILIA
+================================== */
+
+.family-signature {
+  margin:
+    45px
+    auto
+    0;
+
+  padding-top:
+    30px;
+
+  border-top:
+    1px solid
+    rgba(
+      232,
+      185,
+      92,
+      0.55
+    );
+
+  text-align:
+    center;
+}
+
+
+.family-signature span {
+  display:
+    block;
+
+  margin-bottom:
+    10px;
+
+  color:
+    var(--dorado);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    19px;
+
+  font-style:
+    italic;
+}
+
+
+.family-signature p {
+  margin: 0;
+
+  color:
+    var(--azul-oscuro);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size:
+    clamp(
+      24px,
+      4vw,
+      34px
+    );
+
+  font-style:
+    italic;
+}
+
+
+.family-signature div {
+  margin-top:
+    15px;
+
+  color:
+    var(--azul);
+
+  font-size:
+    26px;
+}
+
+
+/* ==================================
+   MOVIMIENTO PREMIUM DE LAS NUBES
+================================== */
+
+/* DAR MÁS DEFINICIÓN A LAS NUBES */
+
+.cloud-left,
+.cloud-right,
+.cloud-1,
+.cloud-2,
+.cloud-3,
+.cloud-4 {
+  opacity: 0.92;
+
+  filter:
+    drop-shadow(
+      0 10px 14px
+      rgba(
+        71,
+        126,
+        184,
+        0.18
+      )
+    );
+
+  will-change:
+    transform;
+}
+
+
+/* NUBES DEL LADO IZQUIERDO */
+
+.cloud-left,
+.cloud-1,
+.cloud-3 {
+  animation:
+    cloudFloatLeft
+    9s
+    ease-in-out
+    infinite;
+}
+
+
+/* NUBES DEL LADO DERECHO */
+
+.cloud-right,
+.cloud-2,
+.cloud-4 {
+  animation:
+    cloudFloatRight
+    11s
+    ease-in-out
+    infinite;
+}
+
+
+/* MOVIMIENTO HACIA LA DERECHA */
+
+@keyframes cloudFloatLeft {
+
+  0%,
+  100% {
+    transform:
+      translateX(-8px)
+      translateY(3px);
+  }
+
+  50% {
+    transform:
+      translateX(32px)
+      translateY(-12px);
+  }
+
+}
+
+
+/* MOVIMIENTO HACIA LA IZQUIERDA */
+
+@keyframes cloudFloatRight {
+
+  0%,
+  100% {
+    transform:
+      translateX(9px)
+      translateY(-3px);
+  }
+
+  50% {
+    transform:
+      translateX(-35px)
+      translateY(11px);
+  }
+
+}
+
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .cloud-left,
+  .cloud-right,
+  .cloud-1,
+  .cloud-2,
+  .cloud-3,
+  .cloud-4 {
+    animation: none;
+  }
+
+}
+
+
+/* ==================================
+   LUNA Y ESTRELLAS CON VIDA
+================================== */
+
+/* MOVIMIENTO SUAVE DE LA LUNA */
+
+.moon,
+.moon-container,
+.crescent-moon {
+  animation:
+    moonFloat
+    6s
+    ease-in-out
+    infinite;
+
+  transform-origin:
+    center;
+
+  will-change:
+    transform;
+}
+
+
+/* FLOTACIÓN DE LA LUNA */
+
+@keyframes moonFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-1deg);
+  }
+
+  50% {
+    transform:
+      translateY(-13px)
+      rotate(2deg);
+  }
+
+}
+
+
+/* DESTELLO DE ESTRELLAS */
+
+.star,
+.star-1,
+.star-2,
+.star-3,
+.star-4,
+.star-5 {
+  transform-origin:
+    center;
+
+  animation:
+    starTwinkle
+    3.2s
+    ease-in-out
+    infinite;
+
+  will-change:
+    opacity,
+    transform;
+}
+
+
+/* TIEMPOS DIFERENTES
+   PARA QUE NO BRILLEN JUNTAS */
+
+.star-2 {
+  animation-delay:
+    0.7s;
+}
+
+
+.star-3 {
+  animation-delay:
+    1.4s;
+}
+
+
+.star-4 {
+  animation-delay:
+    2.1s;
+}
+
+
+.star-5 {
+  animation-delay:
+    2.7s;
+}
+
+
+/* EFECTO DE BRILLO */
+
+@keyframes starTwinkle {
+
+  0%,
+  100% {
+    opacity: 0.55;
+
+    transform:
+      scale(0.85)
+      rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      scale(1.25)
+      rotate(10deg);
+
+    filter:
+      drop-shadow(
+        0 0 7px
+        rgba(
+          232,
+          185,
+          92,
+          0.7
+        )
+      );
+  }
+
+}
+
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .moon,
+  .moon-container,
+  .crescent-moon,
+  .star,
+  .star-1,
+  .star-2,
+  .star-3,
+  .star-4,
+  .star-5 {
+    animation:
+      none;
+  }
+
+}
+
+
+/* ==================================
+   OSITO Y LUNA DE LA PORTADA
+================================== */
+
+.welcome-bear {
+  width:
+    clamp(
+      190px,
+      24vw,
+      260px
+    );
+
+  margin:
+    0
+    auto
+    14px;
+
+  position:
+    relative;
+
+  z-index:
+    5;
+
+  pointer-events:
+    none;
+
+  transform-origin:
+    center;
+
+  animation:
+    bearMoonFloat
+    6s
+    ease-in-out
+    infinite;
+}
+
+
+/* IMAGEN */
+
+.welcome-bear img {
+  display:
+    block;
+
+  width:
+    100%;
+
+  height:
+    auto;
+
+  object-fit:
+    contain;
+
+  filter:
+    drop-shadow(
+      0
+      10px
+      14px
+      rgba(
+        53,
+        103,
+        165,
+        0.16
+      )
+    );
+}
+
+
+/* MOVIMIENTO FLOTANTE */
+
+@keyframes bearMoonFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-1deg);
+  }
+
+  50% {
+    transform:
+      translateY(-10px)
+      rotate(1deg);
+  }
+
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (
+  max-width:
+  600px
+) {
+
+  .welcome-bear {
+    width:
+      175px;
+
+    margin-bottom:
+      10px;
+  }
+
+}
+
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .welcome-bear {
+    animation:
+      none;
+  }
+
+}
+
+
+/* ==================================
+   OSITO CON ESTRELLA DEL CONTADOR
+================================== */
+
+.countdown-bear {
+  width:
+    clamp(
+      150px,
+      20vw,
+      220px
+    );
+
+  margin:
+    0
+    auto
+    5px;
+
+  position:
+    relative;
+
+  z-index:
+    2;
+
+  pointer-events:
+    none;
+
+  transform-origin:
+    center;
+
+  animation:
+    countdownBearFloat
+    5.5s
+    ease-in-out
+    infinite;
+}
+
+
+/* IMAGEN */
+
+.countdown-bear img {
+  display:
+    block;
+
+  width:
+    100%;
+
+  height:
+    auto;
+
+  object-fit:
+    contain;
+
+  filter:
+    drop-shadow(
+      0
+      10px
+      15px
+      rgba(
+        53,
+        103,
+        165,
+        0.15
+      )
+    );
+}
+
+
+/* MOVIMIENTO SUAVE */
+
+@keyframes countdownBearFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      translateY(-8px)
+      rotate(1deg);
+  }
+
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (
+  max-width:
+  600px
+) {
+
+  .countdown-bear {
+    width:
+      155px;
+
+    margin-bottom:
+      2px;
+  }
+
+}
+
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .countdown-bear {
+    animation:
+      none;
+  }
+
+}
+
+
+/* ==================================
+   ILUSTRACIÓN DE VESTIMENTA
+================================== */
+
+.dress-code-illustration {
+  width:
+    clamp(
+      240px,
+      38vw,
+      390px
+    );
+
+  margin:
+    18px
+    auto
+    22px;
+
+  position:
+    relative;
+
+  z-index:
+    2;
+
+  pointer-events:
+    none;
+
+  transform-origin:
+    center;
+
+  animation:
+    dressIllustrationFloat
+    7s
+    ease-in-out
+    infinite;
+}
+
+
+/* IMAGEN */
+
+.dress-code-illustration img {
+  display:
+    block;
+
+  width:
+    100%;
+
+  height:
+    auto;
+
+  object-fit:
+    contain;
+
+  filter:
+    drop-shadow(
+      0
+      12px
+      18px
+      rgba(
+        53,
+        103,
+        165,
+        0.12
+      )
+    );
+}
+
+
+/* MOVIMIENTO MUY SUAVE */
+
+@keyframes dressIllustrationFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-6px);
+  }
+
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (
+  max-width:
+  600px
+) {
+
+  .dress-code-illustration {
+    width:
+      245px;
+
+    margin:
+      18px
+      auto
+      8px;
+  }
+
+}
+
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .dress-code-illustration {
+    animation:
+      none;
+  }
+
+}
+
+
+/* ==================================
+   OSITO CON GLOBO DE LA GALERÍA
+================================== */
+
+.gallery-bear {
+  width:
+    clamp(
+      170px,
+      24vw,
+      245px
+    );
+
+  margin:
+    0
+    auto
+    8px;
+
+  position:
+    relative;
+
+  z-index:
+    2;
+
+  pointer-events:
+    none;
+
+  transform-origin:
+    center bottom;
+
+  animation:
+    galleryBearFloat
+    6s
+    ease-in-out
+    infinite;
+}
+
+
+/* IMAGEN */
+
+.gallery-bear img {
+  display:
+    block;
+
+  width:
+    100%;
+
+  height:
+    auto;
+
+  object-fit:
+    contain;
+
+  filter:
+    drop-shadow(
+      0
+      12px
+      17px
+      rgba(
+        53,
+        103,
+        165,
+        0.14
+      )
+    );
+}
+
+
+/* MOVIMIENTO SUAVE */
+
+@keyframes galleryBearFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-1deg);
+  }
+
+  50% {
+    transform:
+      translateY(-9px)
+      rotate(1deg);
+  }
+
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (
+  max-width:
+  600px
+) {
+
+  .gallery-bear {
+    width:
+      175px;
+
+    margin-bottom:
+      5px;
+  }
+
+}
+
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .gallery-bear {
+    animation:
+      none;
+  }
+
+}
+
+
+/* ==================================
+   OSITO CON REGALO
+================================== */
+
+.gift-bear{
+
+    width: 85px;
+
+    margin:12 auto 6px;
+
+    display:flex;
+    justify-content:center;
+
+    position:static;
+
+    z-index:2;
+
+    pointer-events:none;
+
+    transform-origin:center bottom;
+
+    animation:
+        giftBearFloat
+        6s
+        ease-in-out
+        infinite;
+}
+
+
+/* IMAGEN */
+
+.gift-bear img {
+  display:
+    block;
+
+  width:
+    100%;
+
+  height:
+    auto;
+
+  object-fit:
+    contain;
+
+  filter:
+    drop-shadow(
+      0
+      10px
+      16px
+      rgba(
+        53,
+        103,
+        165,
+        0.12
+      )
+    );
+}
+
+
+/* MOVIMIENTO SUAVE */
+
+@keyframes giftBearFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-0.8deg);
+  }
+
+  50% {
+    transform:
+      translateY(-7px)
+      rotate(0.8deg);
+  }
+
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (
+  max-width:
+  600px
+) {
+
+  .gift-bear {
+    width:
+      155px;
+
+    margin-bottom:
+      8px;
+  }
+
+}
+
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .gift-bear {
+    animation:
+      none;
+  }
+
+}
+
+/* ==================================
+   NUEVA POSICIÓN DEL OSITO DE REGALO
+   ESQUINA INFERIOR DERECHA
+================================== */
+
+.gift-card {
+  position: relative;
+}
+
+
+/* MOVER EL OSITO A LA ESQUINA */
+
+.gift-bear {
+  position: absolute;
+
+  left: 30px;
+
+  bottom: 28px;
+
+  width: 210px;
+
+  margin: 0;
+
+  z-index: 3;
+
+  animation:
+    giftBearFloat
+    6s
+    ease-in-out
+    infinite;
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (max-width: 600px) {
+
+  .gift-bear {
+    left: 12px;
+
+    bottom: 18px;
+
+    width: 145px;
+  }
+
+}
+
+
+/* ==================================
+   OSITO DE CONFIRMACIÓN
+================================== */
+
+.rsvp-card {
+  position: relative;
+}
+
+
+/* POSICIÓN DEL OSITO */
+
+.rsvp-bear{
+
+    width: clamp(150px,22vw,220px);
+
+    margin:0 auto 6px;
+
+    display:flex;
+    justify-content:center;
+
+    position:static;
+
+    z-index:2;
+
+    pointer-events:none;
+
+    transform-origin:center bottom;
+
+    animation:
+        rsvpBearFloat
+        6s
+        ease-in-out
+        infinite;
+}
+
+
+/* IMAGEN */
+
+.rsvp-bear img {
+  display: block;
+
+  width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      0
+      10px
+      18px
+      rgba(
+        53,
+        103,
+        165,
+        0.12
+      )
+    );
+}
+
+
+/* MOVIMIENTO SUAVE */
+
+@keyframes rsvpBearFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(0.6deg);
+  }
+
+  50% {
+    transform:
+      translateY(-7px)
+      rotate(-0.6deg);
+  }
+
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (max-width: 600px) {
+
+  .rsvp-bear {
+    right: 12px;
+
+    bottom: 18px;
+
+    width: 165px;
+  }
+
+}
+
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .rsvp-bear {
+    animation: none;
+  }
+
+}
+
+
+/* ==================================
+   OSITO DE DESPEDIDA
+================================== */
+
+.farewell-bear {
+  width:
+    clamp(
+      240px,
+      30vw,
+      330px
+    );
+
+  margin:
+    -10px
+    auto
+    0;
+
+  position:
+    relative;
+
+  z-index:
+    2;
+
+  pointer-events:
+    none;
+
+  transform-origin:
+    center bottom;
+
+  animation:
+    farewellBearFloat
+    6s
+    ease-in-out
+    infinite;
+}
+
+
+/* IMAGEN */
+
+.farewell-bear img {
+  display:
+    block;
+
+  width:
+    100%;
+
+  height:
+    auto;
+
+  object-fit:
+    contain;
+
+  filter:
+    drop-shadow(
+      0
+      10px
+      18px
+      rgba(
+        53,
+        103,
+        165,
+        0.12
+      )
+    );
+}
+
+
+/* MOVIMIENTO SUAVE */
+
+@keyframes farewellBearFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-0.5deg);
+  }
+
+  50% {
+    transform:
+      translateY(-7px)
+      rotate(0.5deg);
+  }
+
+}
+
+
+/* AJUSTE PARA CELULAR */
+
+@media (max-width: 600px) {
+
+  .farewell-bear {
+    width:
+      230px;
+
+    margin:
+      -5px
+      auto
+      0;
+  }
+
+}
+
+
+/* RESPETAR MOVIMIENTO REDUCIDO */
+
+@media (
+  prefers-reduced-motion:
+  reduce
+) {
+
+  .farewell-bear {
+    animation:
+      none;
+  }
+
+}
+
+/* =========================================
+   AJUSTES FINALES PARA CELULAR
+   REGALOS + CONFIRMACIÓN
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    /* ---------- REGALOS ---------- */
+
+    .gift-card {
+        padding-bottom: 20px;
+    }
+
+    .gift-size-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .gift-size-text {
+        margin: 0 0 12px;
+        text-align: center;
+    }
+
+    .gift-action {
+        display: flex;
+        justify-content: center;
+    }
+
+    .gift-action strong {
+        margin: 0;
+    }
+
+    .gift-bear {
+        position: relative;
+
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: 125px;
+
+        margin: 8px auto 0;
+
+        display: flex;
+        justify-content: center;
+    }
+
+
+    /* ---------- CONFIRMACIÓN ---------- */
+
+    .rsvp-card {
+        padding-bottom: 20px;
+    }
+
+    .rsvp-bear {
+        position: relative;
+
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: 175px;
+
+        margin: 0 auto;
+
+        display: flex;
+        justify-content: center;
+    }
 
 }

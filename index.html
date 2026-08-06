@@ -1,63 +1,1285 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
 
-    <title>Amenadiel | Mi Primer Año y Bautizo</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
-    <link rel="stylesheet" href="style.css">
+  <meta
+    name="theme-color"
+    content="#eef7ff"
+  >
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Amenadiel | Mi Primer Año y Bautizo</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/amenadiel-icon.png">
 
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="background">
+  <!-- PANTALLA DE CARGA -->
 
-    <div class="stars"></div>
+<div
+  id="loader"
+  class="loader"
+>
 
-    <div class="cloud cloud1"></div>
-    <div class="cloud cloud2"></div>
-    <div class="cloud cloud3"></div>
+  <div class="loader-content">
 
-</div>
+    <div class="loader-star">
+      ✦
+    </div>
 
-<section class="welcome">
-
-    <span class="cross">✝</span>
-
-    <p class="phrase">
-        Hay momentos que se guardan para siempre en el corazón...
+    <p class="loader-name">
+      Amenadiel
     </p>
 
-    <div class="envelope">
+    <p class="loader-message">
+      Preparando un momento especial...
+    </p>
 
-        <div class="flap"></div>
+    <div class="loader-line">
 
-        <div class="letter">
-
-            <span>💙</span>
-
-        </div>
+      <span></span>
 
     </div>
 
-    <button id="openInvitation">
+  </div>
 
-        Abrir Invitación
+</div>
 
-    </button>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+
+  <main
+    id="welcomeScreen"
+    class="welcome-screen"
+  >
+
+    <!-- Decoración -->
+
+    <div
+      class="stars"
+      aria-hidden="true"
+    >
+
+      <span class="star star-1">✦</span>
+
+      <span class="star star-2">✧</span>
+
+      <span class="star star-3">★</span>
+
+      <span class="star star-4">✦</span>
+
+      <span class="star star-5">✧</span>
+
+      <span class="star star-6">★</span>
+
+    </div>
+
+
+    <!-- Nubes -->
+
+    <div
+      class="cloud cloud-left"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="cloud cloud-right"
+      aria-hidden="true"
+    ></div>
+
+
+    <!-- Contenido principal -->
+
+    <section class="welcome-content">
+
+      <div
+        class="cross"
+        aria-hidden="true"
+      >
+        ✝
+      </div>
+
+<!-- OSITO SOBRE LA LUNA -->
+
+<div class="welcome-bear">
+
+  <img
+    src="assets/img/osito-luna.png"
+    alt="Osito dormido sobre una luna"
+  >
+
+</div>
+
+
+      <p class="welcome-message">
+
+        Hay momentos que se guardan
+
+        <span>
+          para siempre en el corazón...
+        </span>
+
+      </p>
+
+
+      <!-- Sobre -->
+
+      <button
+        id="openInvitation"
+        class="invitation-button"
+        type="button"
+        aria-label="Abrir invitación"
+      >
+
+   <span class="envelope">
+
+  <span class="envelope-back"></span>
+
+  <span class="letter">
+    <span class="letter-cross">✝</span>
+    <span class="letter-name">Amenadiel</span>
+  </span>
+
+  <span class="envelope-front"></span>
+
+  <span class="envelope-flap"></span>
+
+  <span class="wax-seal">
+    <span>A</span>
+  </span>
+
+</span>
+
+
+        <span class="open-text">
+
+          Toca el sello para abrir
+
+        </span>
+
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!-- CONTENIDO DE LA INVITACIÓN -->
+
+  <section
+    id="invitationContent"
+    class="invitation-content"
+    aria-hidden="true"
+  >
+
+    <div class="cover">
+
+      <div class="cover-cross">
+        ✝
+      </div>
+
+      <p class="cover-small-title">
+
+        Mi primer año
+
+      </p>
+
+      <p class="cover-and">
+
+        y
+
+      </p>
+
+      <p class="cover-small-title">
+
+        Bautizo
+
+      </p>
+
+      <h1>
+
+        Amenadiel
+
+      </h1>
+
+      <p class="cover-date">
+
+        12 · Septiembre · 2026
+
+      </p>
+
+
+    </div>
+
+
+   <!-- MENSAJE DE INVITACIÓN -->
+
+<section class="invitation-message-section">
+
+  <div class="message-decoration">
+    ✦
+  </div>
+
+  <p class="message-intro">
+    Con mucha alegría
+  </p>
+
+  <h2>
+    Queremos compartir contigo
+  </h2>
+
+  <p class="message-text">
+    un día muy especial:
+    la celebración de mi primer año
+    y la bendición de mi bautizo.
+  </p>
+
+  <div class="message-cross">
+    ✝
+  </div>
+
+  <p class="message-signature">
+    Amenadiel
+  </p>
 
 </section>
 
-<script src="script.js"></script>
+
+<!-- PAPÁS -->
+
+<section class="parents-section">
+
+  <div class="parents-card">
+
+    <div class="parents-icon">
+      ✦
+    </div>
+
+    <p class="parents-intro">
+      Con la bendición de Dios
+      y el amor de
+    </p>
+
+    <h2>
+      Mis papás
+    </h2>
+
+    <div class="parents-divider">
+
+      <span></span>
+
+      ✦
+
+      <span></span>
+
+    </div>
+
+
+    <div class="parent">
+
+      <p class="parent-title">
+        Mamá
+      </p>
+
+      <h3>
+        Paulina Flores
+      </h3>
+
+    </div>
+
+
+    <div class="parents-and">
+      &
+    </div>
+
+
+    <div class="parent">
+
+      <p class="parent-title">
+        Papá
+      </p>
+
+      <h3>
+        Carlos Cervantes
+      </h3>
+
+    </div>
+
+
+    <p class="parents-message">
+      Queremos compartir contigo
+      este momento tan especial.
+    </p>
+
+    <div class="parents-heart">
+      ♡
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CEREMONIA RELIGIOSA -->
+
+<section
+  id="ceremonia"
+  class="ceremony-section"
+>
+
+  <div class="ceremony-card">
+
+    <div class="ceremony-icon">
+      ✝
+    </div>
+
+    <p class="ceremony-small-title">
+      Recibiré la bendición de Dios
+    </p>
+
+    <h2>
+      Ceremonia religiosa
+    </h2>
+
+    <div class="ceremony-divider">
+      <span></span>
+      ✦
+      <span></span>
+    </div>
+
+    <div class="ceremony-date">
+
+      <span class="ceremony-day">
+        Sábado
+      </span>
+
+      <strong>
+        12
+      </strong>
+
+      <span>
+        Septiembre · 2026
+      </span>
+
+    </div>
+
+    <div class="ceremony-information">
+
+      <p class="ceremony-time">
+        10:00 a. m.
+      </p>
+
+      <h3>
+        Parroquia Inmaculado Corazón de María
+      </h3>
+
+      <p>
+        Curva, Tijuana, Baja California
+      </p>
+
+    </div>
+
+    <a
+      class="location-button"
+      href="https://maps.app.goo.gl/zGhjVb5VPWcETGgf9"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Ver ubicación
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ESTA ETIQUETA CIERRA invitationContent -->
+
+</section>
+
+<!-- PADRINOS -->
+
+<section class="godparents-section">
+
+  <div class="godparents-card">
+
+    <div class="godparents-icon">
+      ✦
+    </div>
+
+    <p class="godparents-intro">
+      Con mucho cariño me acompañarán
+    </p>
+
+    <h2>
+      Mis padrinos
+    </h2>
+
+    <div class="godparents-divider">
+
+      <span></span>
+
+      ✦
+
+      <span></span>
+
+    </div>
+
+
+    <div class="godparent">
+
+      <p class="godparent-title">
+        Padrino
+      </p>
+
+      <h3>
+        Iván Cervantes
+      </h3>
+
+    </div>
+
+
+    <div class="godparents-and">
+      &
+    </div>
+
+
+    <div class="godparent">
+
+      <p class="godparent-title">
+        Madrina
+      </p>
+
+      <h3>
+        Karina Flores
+      </h3>
+
+    </div>
+
+
+    <p class="godparents-message">
+      Gracias por acompañarme,
+      guiar mis pasos y ser parte
+      de este momento tan especial.
+    </p>
+
+    <div class="godparents-cross">
+      †
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- RECEPCIÓN -->
+<section
+  id="fiesta"
+  class="reception-section"
+>
+
+  <div class="reception-card">
+
+    <div class="reception-icon">✦</div>
+
+    <p class="reception-intro">
+      Después de la ceremonia
+    </p>
+
+    <h2>
+      Celebremos juntos
+    </h2>
+
+    <div class="reception-divider">
+      <span></span>
+      ✦
+      <span></span>
+    </div>
+
+    <p class="reception-message">
+      Será un honor compartir contigo<br>
+      este día tan especial
+    </p>
+
+    <h3>
+    <h3>Salón y Jardín Infinity</h3>
+    </h3>
+
+    <p class="reception-place">
+    <p>6:00 p. m.</p>
+    </p>
+
+    <p class="reception-address">
+    <p>Tijuana, Baja California</p>
+    </p>
+
+    <a
+      class="reception-button"
+      href="https://maps.app.goo.gl/W8mcgsEoKas88EYeA"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Ver ubicación
+    </a>
+
+  </div>
+
+</section>
+<!-- CÓDIGO DE VESTIMENTA -->
+
+<section class="dress-code-section">
+
+  <div class="dress-code-card">
+
+    <div class="dress-code-icon">
+      ✦
+    </div>
+
+    <p class="dress-code-intro">
+      Para este día tan especial
+    </p>
+
+    <h2>
+      Código de vestimenta
+    </h2>
+
+    <div class="dress-code-divider">
+
+      <span></span>
+
+      ✦
+
+      <span></span>
+
+    </div>
+
+    <p class="dress-code-type">
+      Casual elegante
+    </p>
+
+
+    <!-- ILUSTRACIÓN DE VESTIMENTA -->
+
+<div class="dress-code-illustration">
+
+  <img
+    src="assets/img/vestimenta-elegante-casual.png"
+    alt="Ejemplo de vestimenta casual elegante"
+  >
+
+</div>
+
+    <p class="dress-code-message">
+      Te sugerimos evitar vestir de color blanco.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- RECOMENDACIONES -->
+
+<section class="tips-section">
+
+  <div class="tips-card">
+
+    <div class="tips-icon">
+      ✦
+    </div>
+
+    <p class="tips-intro">
+      Para disfrutar juntos este día
+    </p>
+
+    <h2>
+      Recomendaciones
+    </h2>
+
+    <div class="tips-divider">
+
+      <span></span>
+
+      ✦
+
+      <span></span>
+
+    </div>
+
+
+    <div class="tips-list">
+
+      <div class="tip-item">
+
+        <div class="tip-symbol">
+          ◷
+        </div>
+
+        <div>
+
+          <h3>
+            Llega con anticipación
+          </h3>
+
+          <p>
+            Te recomendamos llegar unos minutos
+            antes del inicio de la ceremonia.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="tip-item">
+
+        <div class="tip-symbol">
+          ◇
+        </div>
+
+        <div>
+
+          <h3>
+            Planea tu recorrido
+          </h3>
+
+          <p>
+            Considera el tiempo de traslado
+            entre la ceremonia y la recepción.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="tip-item">
+
+        <div class="tip-symbol">
+          ♡
+        </div>
+
+        <div>
+
+          <h3>
+            Confirma tu asistencia
+          </h3>
+
+          <p>
+            Tu confirmación nos ayudará
+            a preparar cada detalle con cariño.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTEO REGRESIVO -->
+
+<section class="countdown-section">
+
+  <div class="countdown-card">
+    
+<!-- OSITO CON ESTRELLA -->
+
+<div class="countdown-bear">
+
+  <img
+    src="assets/img/osito-estrella.png"
+    alt="Osito abrazando una estrella"
+  >
+
+</div>
+
+    <p class="countdown-intro">
+      Cada vez falta menos
+    </p>
+
+    <h2>
+      La espera está por terminar
+    </h2>
+
+    <p class="countdown-message">
+      Acompáñanos a celebrar este día tan especial
+    </p>
+
+    <div class="countdown-divider">
+      <span></span>
+      ✦
+      <span></span>
+    </div>
+
+    <div class="countdown">
+
+      <div class="countdown-item">
+        <strong id="days">00</strong>
+        <span>Días</span>
+      </div>
+
+      <div class="countdown-item">
+        <strong id="hours">00</strong>
+        <span>Horas</span>
+      </div>
+
+      <div class="countdown-item">
+        <strong id="minutes">00</strong>
+        <span>Minutos</span>
+      </div>
+
+      <div class="countdown-item">
+        <strong id="seconds">00</strong>
+        <span>Segundos</span>
+      </div>
+
+    </div>
+
+    <p class="countdown-date">
+      12 · Septiembre · 2026
+    </p>
+
+
+    <a
+  class="calendar-button"
+  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Primer%20a%C3%B1o%20y%20bautizo%20de%20Amenadiel&dates=20260913T010000Z/20260913T060000Z&details=Acomp%C3%A1%C3%B1anos%20a%20celebrar%20el%20primer%20a%C3%B1o%20y%20bautizo%20de%20Amenadiel.&location=Sal%C3%B3n%20y%20Jard%C3%ADn%20Infinity%2C%20Tijuana%2C%20Baja%20California"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Agregar al calendario
+</a>
+
+  </div>
+
+</section>
+
+<!-- GALERÍA DE RECUERDOS -->
+
+<section
+  id="fotos"
+  class="gallery-section"
+>
+
+  <div class="gallery-heading">
+
+    <!-- OSITO CON GLOBO -->
+
+<div class="gallery-bear">
+
+  <img
+    src="assets/img/osito-globo.png"
+    alt="Osito con globo azul"
+  >
+
+</div>
+
+
+    <p class="gallery-subtitle">
+      Un año lleno de amor
+    </p>
+
+    <h2>
+      Momentos especiales
+    </h2>
+
+    <div class="gallery-divider">
+      <span></span>
+      ✦
+      <span></span>
+    </div>
+
+    <p class="gallery-message">
+      Cada sonrisa, cada abrazo y cada momento
+      nos ha regalado recuerdos que guardaremos
+      para siempre en el corazón.
+    </p>
+
+  </div>
+
+
+  <div class="photo-gallery">
+
+    <div class="gallery-photo gallery-photo-large">
+      <img
+        src="assets/gallery/foto1.jpeg"
+        alt="Recuerdo especial de Amenadiel"
+      >
+    </div>
+
+    <div class="gallery-photo">
+      <img
+        src="assets/gallery/foto2.jpeg"
+        alt="Amenadiel sonriendo"
+      >
+    </div>
+
+    <div class="gallery-photo">
+      <img
+        src="assets/gallery/foto3.jpeg"
+        alt="Momento especial de Amenadiel"
+      >
+    </div>
+
+    <div class="gallery-photo gallery-photo-wide">
+      <img
+        src="assets/gallery/foto4.jpeg"
+        alt="Un año lleno de amor"
+      >
+    </div>
+
+  </div>
+
+  <!-- SEGUNDA GALERÍA: CARRUSEL -->
+
+<div class="memory-carousel">
+
+    <p class="carousel-subtitle">
+        Más recuerdos de este primer año
+    </p>
+
+    <div class="carousel-container">
+
+        <button
+            class="carousel-button carousel-prev"
+            type="button"
+            aria-label="Fotografía anterior"
+        >
+            ‹
+        </button>
+
+        <div class="carousel-track">
+
+            <div class="carousel-slide active">
+                <img
+                    src="assets/gallery/foto5.jpeg"
+                    alt="Recuerdo especial de Amenadiel"
+                >
+            </div>
+
+            <div class="carousel-slide">
+                <img
+                    src="assets/gallery/foto6.jpeg"
+                    alt="Amenadiel durante sus primeros meses"
+                >
+            </div>
+
+            <div class="carousel-slide">
+                <img
+                    src="assets/gallery/foto7.jpeg"
+                    alt="Un momento lleno de alegría"
+                >
+            </div>
+
+            <div class="carousel-slide">
+                <img
+                    src="assets/gallery/foto8.jpeg"
+                    alt="Un recuerdo lleno de amor"
+                >
+            </div>
+
+            <div class="carousel-slide">
+                <img
+                    src="assets/gallery/foto9.jpeg"
+                    alt="Los primeros días de Amenadiel"
+                >
+            </div>
+
+            <div class="carousel-slide">
+                <img
+                    src="assets/gallery/foto10.jpeg"
+                    alt="Amenadiel celebrando su primer año"
+                >
+            </div>
+
+        </div>
+
+        <button
+            class="carousel-button carousel-next"
+            type="button"
+            aria-label="Fotografía siguiente"
+        >
+            ›
+        </button>
+
+    </div>
+
+    <div class="carousel-dots">
+
+        <button class="carousel-dot active" type="button"></button>
+        <button class="carousel-dot" type="button"></button>
+        <button class="carousel-dot" type="button"></button>
+        <button class="carousel-dot" type="button"></button>
+        <button class="carousel-dot" type="button"></button>
+        <button class="carousel-dot" type="button"></button>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- MESA DE REGALOS -->
+
+<section class="gift-section">
+
+  <div class="gift-card">
+
+    <!-- OSITO CON REGALO -->
+
+    <div class="gift-icon">
+      ✦
+    </div>
+
+    <p class="gift-intro">
+      Tu presencia es nuestro mejor regalo
+    </p>
+
+    <h2>
+      Detalles para Amenadiel
+    </h2>
+
+    <!--
+    <div class="gift-divider">
+
+      <span></span>
+
+      ✦
+
+      <span></span>
+
+    </div>
+    -->
+
+    <p class="gift-message">
+      Si deseas tener un detalle con Amenadiel,
+      lo recibiremos con mucho cariño.
+    </p>
+
+    <div class="gift-envelope">
+      ✉
+    </div>
+
+    <p class="gift-option">
+      Lluvia de sobres
+    </p>
+
+    <div class="gift-size">
+
+  <!--
+    <span class="gift-size-icon">
+    ♡
+  </span>
+  -->
+
+   <div class="gift-size-row">
+
+    <p class="gift-size-text">
+    Si deseas regalarle ropita
+</p>
+
+<div class="gift-action">
+
+    <strong>
+        Talla 2
+    </strong>
+
+</div>
+
+<div class="gift-bear">
+    <img
+        src="assets/img/osito-regalo.png"
+        alt="Osito abrazando un regalo"
+    >
+</div>
+
+</div>
+
+  </div>
+
+</section>
+
+
+<!-- CONFIRMACIÓN DE ASISTENCIA -->
+
+<section
+  id="confirmar"
+  class="rsvp-section"
+>
+
+  <div class="rsvp-card">
+
+    <div class="rsvp-bear">
+
+    <img
+        src="assets/img/osito-confirmacion.png"
+        alt="Osito sosteniendo un sobre con corazón"
+    >
+
+</div>
+
+
+    <p class="rsvp-intro">
+      Nos encantará compartir este día contigo
+    </p>
+
+    <h2>
+      Confirma tu asistencia
+    </h2>
+
+    <div class="rsvp-divider">
+      <span></span>
+      ✦
+      <span></span>
+    </div>
+
+    <p class="rsvp-message">
+      Tu presencia hará que esta celebración
+      sea aún más especial.
+    </p>
+
+    <p class="rsvp-request">
+      Por favor, confirma tu asistencia
+      por WhatsApp.
+    </p>
+
+    <a
+      class="rsvp-button"
+      href="https://wa.me/526642869794?text=Hola%2C%20confirmo%20mi%20asistencia%20al%20primer%20a%C3%B1o%20y%20bautizo%20de%20Amenadiel%20%F0%9F%92%99%E2%9C%A8"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Confirmar asistencia
+    </a>
+
+
+    <!-- OSITO DE CONFIRMACIÓN -->
+
+    <p class="rsvp-thanks">
+      ¡Esperamos verte!
+    </p>
+
+  </div>
+
+</section>
+<!-- DESPEDIDA FINAL -->
+
+<section class="farewell-section">
+
+  <div class="farewell-content">
+
+    <div class="farewell-star">
+      ✦
+    </div>
+
+    <p class="farewell-intro">
+      Gracias por ser parte de nuestra historia
+    </p>
+
+    <h2>
+      Te esperamos
+    </h2>
+
+    <div class="farewell-divider">
+      <span></span>
+      ✦
+      <span></span>
+    </div>
+
+    <p class="farewell-message">
+      Con mucha ilusión esperamos compartir contigo
+      este día tan especial.
+    </p>
+
+    <div class="farewell-cross">
+      †
+    </div>
+
+    <p class="farewell-name">
+      Amenadiel
+    </p>
+
+    <p class="farewell-event">
+      Mi primer año y bautizo
+    </p>
+
+    <p class="farewell-date">
+      12 · Septiembre · 2026
+    </p>
+
+    <button
+  id="shareInvitation"
+  class="share-button"
+  type="button"
+>
+  Compartir invitación
+</button>
+
+<p
+  id="shareMessage"
+  class="share-message"
+  aria-live="polite"
+></p>
+
+<!-- FIRMA DE LA FAMILIA -->
+
+
+<!-- OSITO DE DESPEDIDA -->
+
+<div class="farewell-bear">
+
+  <img
+    src="assets/img/osito-despedida.png"
+    alt="Osito abrazando una estrella sobre una nube"
+  >
+
+</div>
+
+
+<div class="family-signature">
+
+  <span>
+    Con cariño
+  </span>
+
+  <p>
+    Paulina, Carlos y Amenadiel
+  </p>
+
+  <div>
+    ♡
+  </div>
+
+</div>
+
+
+  </div>
+
+</section>
+
+  <!-- INDICADOR PARA DESLIZAR -->
+
+<div
+  id="scrollHint"
+  class="scroll-hint"
+  aria-hidden="true"
+>
+
+  <span>
+    Desliza para descubrir
+  </span>
+
+  <div class="scroll-hint-arrow">
+    ↓
+  </div>
+
+</div>
+
+
+  <!-- MÚSICA -->
+
+  <audio
+    id="backgroundMusic"
+    preload="auto"
+    loop
+  >
+
+   <source
+  src="assets/music/youll-be-in-my-heart.mp3"
+  type="audio/mpeg"
+>
+
+  </audio>
+  <!-- BOTÓN FLOTANTE DE MÚSICA -->
+<!-- MENÚ FLOTANTE -->
+
+<div class="floating-menu">
+
+  <button
+    id="menuButton"
+    class="menu-button"
+    type="button"
+    aria-label="Abrir menú"
+    aria-expanded="false"
+  >
+    ☰
+  </button>
+
+
+  <nav
+    id="menuOptions"
+    class="menu-options"
+    aria-label="Secciones de la invitación"
+  >
+
+    <a href="#ceremonia">
+      Ceremonia
+    </a>
+
+    <a href="#fiesta">
+      Fiesta
+    </a>
+
+    <a href="#fotos">
+      Fotos
+    </a>
+
+    <a href="#confirmar">
+      Confirmar
+    </a>
+
+  </nav>
+
+</div>
+
+
+<button
+  id="musicButton"
+  class="music-button"
+  type="button"
+  aria-label="Pausar o reproducir música"
+>
+  ♫
+</button>
+
+<!-- BOTÓN PARA VOLVER ARRIBA -->
+
+<button
+  id="backToTop"
+  class="back-to-top"
+  type="button"
+  aria-label="Volver al inicio de la invitación"
+>
+  ↑
+</button>
+
+<!-- PROGRESO DE LA INVITACIÓN -->
+
+<div
+  class="scroll-progress"
+  aria-hidden="true"
+>
+  <div
+    id="scrollProgressBar"
+    class="scroll-progress-bar"
+  ></div>
+</div>
+
+
+  <script src="script.js"></script>
 
 </body>
-
 </html>
