@@ -57,7 +57,7 @@
 
   <!-- PANTALLA DE BIENVENIDA -->
 
-  <main
+  <section
     id="welcomeScreen"
     class="welcome-screen"
   >
@@ -99,7 +99,7 @@
 
     <!-- Contenido principal -->
 
-    <section class="welcome-content">
+    <div class="welcome-content">
 
       <div
         class="cross"
@@ -168,17 +168,17 @@
 
       </button>
 
-    </section>
+    </div>
 
-  </main>
+  </section>
 
 
   <!-- CONTENIDO DE LA INVITACIÓN -->
 
   <section
-    id="invitationContent"
-    class="invitation-content"
-    aria-hidden="true"
+          id="invitationContent"
+          class="invitation-content"
+          aria-hidden="true"
   >
 
     <div class="cover">
@@ -221,191 +221,207 @@
     </div>
 
 
-   <!-- MENSAJE DE INVITACIÓN -->
+    <!-- INDICADOR PARA DESLIZAR -->
 
-<section class="invitation-message-section">
+    <div
+            id="scrollHint"
+            class="scroll-hint"
+            aria-hidden="true"
+    >
 
-  <div class="message-decoration">
-    ✦
-  </div>
+  <span>
+    Desliza para descubrir
+  </span>
 
-  <p class="message-intro">
-    Con mucha alegría
-  </p>
+      <div class="scroll-hint-arrow">
+        ↓
+      </div>
 
-  <h2>
-    Queremos compartir contigo
-  </h2>
+    </div>
+    <!-- ESTA ETIQUETA CIERRA invitationContent -->
 
-  <p class="message-text">
-    un día muy especial:
-    la celebración de mi primer año
-    y la bendición de mi bautizo.
-  </p>
+  </section>
 
-  <div class="message-cross">
-    ✝
-  </div>
+  <!-- MENSAJE DE INVITACIÓN -->
 
-  <p class="message-signature">
-    Amenadiel
-  </p>
+  <section class="invitation-message-section">
 
-</section>
-
-
-<!-- PAPÁS -->
-
-<section class="parents-section">
-
-  <div class="parents-card">
-
-    <div class="parents-icon">
+    <div class="message-decoration">
       ✦
     </div>
 
-    <p class="parents-intro">
-      Con la bendición de Dios
-      y el amor de
+    <p class="message-intro">
+      Con mucha alegría
     </p>
 
     <h2>
-      Mis papás
+      Queremos compartir contigo
     </h2>
 
-    <div class="parents-divider">
-
-      <span></span>
-
-      ✦
-
-      <span></span>
-
-    </div>
-
-
-    <div class="parent">
-
-      <p class="parent-title">
-        Mamá
-      </p>
-
-      <h3>
-        Paulina Flores
-      </h3>
-
-    </div>
-
-
-    <div class="parents-and">
-      &
-    </div>
-
-
-    <div class="parent">
-
-      <p class="parent-title">
-        Papá
-      </p>
-
-      <h3>
-        Carlos Cervantes
-      </h3>
-
-    </div>
-
-
-    <p class="parents-message">
-      Queremos compartir contigo
-      este momento tan especial.
+    <p class="message-text">
+      un día muy especial:
+      la celebración de mi primer año
+      y la bendición de mi bautizo.
     </p>
 
-    <div class="parents-heart">
-      ♡
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- CEREMONIA RELIGIOSA -->
-
-<section
-  id="ceremonia"
-  class="ceremony-section"
->
-
-  <div class="ceremony-card">
-
-    <div class="ceremony-icon">
+    <div class="message-cross">
       ✝
     </div>
 
-    <p class="ceremony-small-title">
-      Recibiré la bendición de Dios
+    <p class="message-signature">
+      Amenadiel
     </p>
 
-    <h2>
-      Ceremonia religiosa
-    </h2>
+  </section>
 
-    <div class="ceremony-divider">
-      <span></span>
-      ✦
-      <span></span>
+
+  <!-- PAPÁS -->
+
+  <section class="parents-section">
+
+    <div class="parents-card">
+
+      <div class="parents-icon">
+        ✦
+      </div>
+
+      <p class="parents-intro">
+        Con la bendición de Dios
+        y el amor de
+      </p>
+
+      <h2>
+        Mis papás
+      </h2>
+
+      <div class="parents-divider">
+
+        <span></span>
+
+        ✦
+
+        <span></span>
+
+      </div>
+
+
+      <div class="parent">
+
+        <p class="parent-title">
+          Mamá
+        </p>
+
+        <h3>
+          Paulina Flores
+        </h3>
+
+      </div>
+
+
+      <div class="parents-and">
+        &
+      </div>
+
+
+      <div class="parent">
+
+        <p class="parent-title">
+          Papá
+        </p>
+
+        <h3>
+          Carlos Cervantes
+        </h3>
+
+      </div>
+
+
+      <p class="parents-message">
+        Queremos compartir contigo
+        este momento tan especial.
+      </p>
+
+      <div class="parents-heart">
+        ♡
+      </div>
+
     </div>
 
-    <div class="ceremony-date">
+  </section>
+
+
+  <!-- CEREMONIA RELIGIOSA -->
+
+  <section
+          id="ceremonia"
+          class="ceremony-section"
+  >
+
+    <div class="ceremony-card">
+
+      <div class="ceremony-icon">
+        ✝
+      </div>
+
+      <p class="ceremony-small-title">
+        Recibiré la bendición de Dios
+      </p>
+
+      <h2>
+        Ceremonia religiosa
+      </h2>
+
+      <div class="ceremony-divider">
+        <span></span>
+        ✦
+        <span></span>
+      </div>
+
+      <div class="ceremony-date">
 
       <span class="ceremony-day">
         Sábado
       </span>
 
-      <strong>
-        12
-      </strong>
+        <strong>
+          12
+        </strong>
 
-      <span>
+        <span>
         Septiembre · 2026
       </span>
 
+      </div>
+
+      <div class="ceremony-information">
+
+        <p class="ceremony-time">
+          10:00 a. m.
+        </p>
+
+        <h3>
+          Parroquia Inmaculado Corazón de María
+        </h3>
+
+        <p>
+          Curva, Tijuana, Baja California
+        </p>
+
+      </div>
+
+      <a
+              class="location-button"
+              href="https://maps.app.goo.gl/zGhjVb5VPWcETGgf9"
+              target="_blank"
+              rel="noopener noreferrer"
+      >
+        Ver ubicación
+      </a>
+
     </div>
 
-    <div class="ceremony-information">
-
-      <p class="ceremony-time">
-        10:00 a. m.
-      </p>
-
-      <h3>
-        Parroquia Inmaculado Corazón de María
-      </h3>
-
-      <p>
-        Curva, Tijuana, Baja California
-      </p>
-
-    </div>
-
-    <a
-      class="location-button"
-      href="https://maps.app.goo.gl/zGhjVb5VPWcETGgf9"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Ver ubicación
-    </a>
-
-  </div>
-
-</section>
-
-<!-- ESTA ETIQUETA CIERRA invitationContent -->
-
-</section>
-
-<!-- PADRINOS -->
+  </section>
+  <!-- PADRINOS -->
 
 <section class="godparents-section">
 
@@ -801,7 +817,8 @@
 
   </div>
 
-
+</section>
+<section>
   <div class="photo-gallery">
 
     <div class="gallery-photo gallery-photo-large">
@@ -834,9 +851,11 @@
 
   </div>
 
-  <!-- SEGUNDA GALERÍA: CARRUSEL -->
 
-<div class="memory-carousel">
+</section>
+
+  <section>
+    <div class="memory-carousel">
 
     <p class="carousel-subtitle">
         Más recuerdos de este primer año
@@ -1091,7 +1110,12 @@
       ✦
       <span></span>
     </div>
-
+    <div class="gift-bear">
+      <img
+              src="assets/img/osito-despedida.png"
+              alt="Osito abrazando una estrella sobre una nube"
+      >
+    </div>
     <p class="farewell-message">
       Con mucha ilusión esperamos compartir contigo
       este día tan especial.
@@ -1127,59 +1151,37 @@
   aria-live="polite"
 ></p>
 
-<!-- FIRMA DE LA FAMILIA -->
 
 
-<!-- OSITO DE DESPEDIDA -->
-
-<div class="farewell-bear">
-
-  <img
-    src="assets/img/osito-despedida.png"
-    alt="Osito abrazando una estrella sobre una nube"
-  >
-
-</div>
 
 
-<div class="family-signature">
+
+  <!-- FIRMA DE LA FAMILIA -->
+
+
+  <!-- OSITO DE DESPEDIDA -->
+
+
+
+
+  <div class="family-signature">
 
   <span>
     Con cariño
   </span>
 
-  <p>
-    Paulina, Carlos y Amenadiel
-  </p>
+    <p>
+      Paulina, Carlos y Amenadiel
+    </p>
 
-  <div>
-    ♡
-  </div>
-
-</div>
-
+    <div>
+      ♡
+    </div>
 
   </div>
-
+  </div>
 </section>
 
-  <!-- INDICADOR PARA DESLIZAR -->
-
-<div
-  id="scrollHint"
-  class="scroll-hint"
-  aria-hidden="true"
->
-
-  <span>
-    Desliza para descubrir
-  </span>
-
-  <div class="scroll-hint-arrow">
-    ↓
-  </div>
-
-</div>
 
 
   <!-- MÚSICA -->

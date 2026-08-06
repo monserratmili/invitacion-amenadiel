@@ -13,17 +13,28 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+html,
 body {
-  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  overflow-y: scroll;
   overflow-x: hidden;
   font-family: Arial, Helvetica, sans-serif;
   color: var(--texto);
 }
-
+section {
+  height: 100vh;                 /* Cada sección ocupa el 100% de la pantalla */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  color: white;
+  font-family: sans-serif;
+  scroll-snap-align: start;      /* Alinea el inicio de la sección al inicio de la pantalla */
+}
 /* PANTALLA DE BIENVENIDA */
 
 .welcome-screen {
@@ -942,7 +953,7 @@ body {
 /* FIRMA */
 
 .message-signature {
-  color: var(--azul-profundo);
+  color: var(--azul-oscuro);
 
   font-family:
     Georgia,
@@ -1107,7 +1118,7 @@ body {
 .ceremony-card h2 {
   color:
     var(
-      --azul-profundo
+      --azul-oscuro
     );
 
   font-family:
@@ -1166,7 +1177,7 @@ body {
 
   color:
     var(
-      --azul-profundo
+      --azul-oscuro
     );
 
   font-family:
@@ -1193,7 +1204,7 @@ body {
 
   color:
     var(
-      --azul-principal
+      --azul-oscuro
     );
 
   font-size:
@@ -1236,7 +1247,7 @@ body {
 
   color:
     var(
-      --azul-profundo
+      --azul-oscuro
     );
 
   font-family:
@@ -1287,10 +1298,10 @@ body {
     linear-gradient(
       135deg,
       var(
-        --azul-principal
+        --azul-oscuro
       ),
       var(
-        --azul-profundo
+        --azul-oscuro
       )
     );
 
@@ -3035,9 +3046,9 @@ body.invitation-open .rsvp-section {
 
   gap: 15px;
 
-  margin:
-    35px
-    auto;
+  /*margin:*/
+  /*  35px*/
+  /*  auto;*/
 
   color:
     var(--dorado);
@@ -3060,7 +3071,7 @@ body.invitation-open .rsvp-section {
   margin:
     0
     auto
-    45px;
+    15px;
 
   color:
     var(--azul-oscuro);
@@ -3084,7 +3095,7 @@ body.invitation-open .rsvp-section {
 /* CRUZ */
 
 .farewell-cross {
-  margin-bottom: 20px;
+  margin-bottom: 5px;
 
   color:
     var(--azul);
@@ -5702,9 +5713,9 @@ body.invitation-open
 /* MENSAJE DE CONFIRMACIÓN */
 
 .share-message {
-  min-height: 22px;
+  min-height: 10px;
 
-  margin-top: 15px;
+  margin-top: 5px;
 
   color:
     var(--dorado);
@@ -6350,12 +6361,12 @@ body.invitation-open
 
 .family-signature {
   margin:
-    45px
+    15px
     auto
     0;
 
   padding-top:
-    30px;
+    15px;
 
   border-top:
     1px solid
@@ -7301,9 +7312,9 @@ body.invitation-open
 .gift-bear {
   position: absolute;
 
-  left: 30px;
+  left: 0px;
 
-  bottom: 28px;
+  bottom: 130px;
 
   width: 210px;
 
